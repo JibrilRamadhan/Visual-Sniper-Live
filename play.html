@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Play — Visual Sniper Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/play.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="play-shell">
+    <!-- JOIN VIEW -->
+    <main class="join-wrap" id="view-join">
+      <form class="join-card" id="join-form">
+        <h1>VISUAL SNIPER</h1>
+        <p style="margin:0;font-size:13.5px;color:var(--muted);">Enter the 6-digit classroom code shown on the projector.</p>
+
+        <div class="field-group">
+          <label for="inp-room">Room Code</label>
+          <input class="play-input mono" id="inp-room" maxlength="6" placeholder="A7K9P2" required style="text-transform:uppercase;letter-spacing:0.12em;">
+        </div>
+        <div class="field-group">
+          <label for="inp-name">Full Name</label>
+          <input class="play-input" id="inp-name" placeholder="Your Name" required>
+        </div>
+        <div class="field-group">
+          <label for="inp-nim">NIM / Student ID</label>
+          <input class="play-input mono" id="inp-nim" placeholder="26081010064" required>
+        </div>
+        <button type="submit" class="btn btn-indigo" style="min-height:46px;font-size:15px;">JOIN ROOM</button>
+      </form>
+    </main>
+
+    <!-- WAITING LOBBY -->
+    <section class="lobby-wait" id="view-wait" style="display:none;">
+      <div class="team-pill" id="wait-team-pill">Co-op Raider</div>
+      <h2 style="margin:0;font-size:22px;" id="wait-name">Student</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Look at the projector screen. Waiting for lecturer to start...</p>
+    </section>
+
+    <!-- ACTIVE AIMING VIEW -->
+    <section class="aim-shell" id="view-aim" style="display:none;">
+      <header class="aim-prompt-pill">
+        <div class="aim-word" id="aim-word">Get Ready...</div>
+        <button type="button" class="speak-circle" id="btn-aim-speak" aria-label="Pronounce"><svg class="svg-icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+        <div class="aim-timer-track"><div class="timer-fill" id="aim-timer-fill"></div></div>
+      </header>
+
+      <div class="aim-stage-wrap">
+        <div class="stage-16x9 play-stage-box" id="play-stage-box">
+          <img class="scene-img" id="play-scene-img" alt="Aiming Scene" style="display:none;" draggable="false">
+          <canvas class="stage-canvas" id="play-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- STEP 2: GRAMMAR CRIT CHALLENGE -->
+      <div class="crit-sheet" id="crit-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="crit-badge" id="crit-topic">GRAMMAR CRIT CHALLENGE</span>
+          <span class="mono" style="font-size:11px;font-weight:700;color:var(--emerald);">STEP 2 / 2</span>
+        </div>
+        <div style="font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4;" id="crit-question"></div>
+        <div class="crit-opts" id="crit-opts"></div>
+      </div>
+
+      <div class="lock-banner" id="lock-banner"></div>
+    </section>
+  </div>
+
+  <script type="module" src="js/play.js"></script>
+</body>
+</html>

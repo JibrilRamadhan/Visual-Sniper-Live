@@ -1,0 +1,262 @@
+html, body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.play-shell {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.join-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.join-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.join-card h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field-group label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.play-input {
+  width: 100%;
+  background: var(--well-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lobby-wait {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 14px;
+}
+
+.team-pill {
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  background: #EEF2FF;
+  border: 1.5px solid var(--indigo);
+  color: var(--indigo);
+}
+.team-pill.red { background: #FFF1F2; border-color: var(--crimson); color: var(--crimson); }
+.team-pill.blue { background: #EFF6FF; border-color: var(--blue); color: var(--blue); }
+
+/* ================= ACTIVE AIMING LAYOUT ================= */
+.aim-shell {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 12px;
+  gap: 10px;
+  position: relative;
+}
+
+.aim-prompt-pill {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  border-radius: 12px;
+  padding: 8px 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.aim-word {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(13.5px, 3.6vw, 17px);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.speak-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1.5px solid var(--indigo);
+  background: var(--indigo);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.aim-timer-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #E2E8F0;
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--indigo);
+  transition: width 0.1s linear;
+}
+
+.aim-stage-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-stage-box {
+  width: min(100%, calc((100dvh - 150px) * 16 / 9));
+  max-height: 100%;
+  cursor: crosshair;
+}
+
+/* STEP 2: GRAMMAR CRIT CHALLENGE SHEET */
+.crit-sheet {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+  border-radius: 14px;
+  padding: 14px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 99;
+  pointer-events: auto;
+}
+.crit-sheet.open {
+  display: flex;
+  animation: slideUp 0.2s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.crit-badge {
+  align-self: flex-start;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.crit-opts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.crit-opt-btn {
+  min-height: 46px;
+  padding: 9px 8px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+}
+.crit-opt-btn:hover { border-color: var(--indigo); background: #EEF2FF; }
+.crit-opt-btn:active { background: #E0E7FF; transform: scale(0.98); }
+
+.emote-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.emote-btn {
+  min-width: 44px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  font-size: 18px;
+  cursor: pointer;
+}
+.emote-btn:active { transform: scale(0.92); }
+
+/* Result / Lock Feedback Card */
+.lock-banner {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  display: none;
+  flex-shrink: 0;
+}
+.lock-banner.open { display: block; }
+.lock-banner.locked { background: #EEF2FF; border-color: var(--indigo); }
+.lock-banner.crit { background: #FEF3C7; border-color: var(--amber); color: #78350F; }
+.lock-banner.hit { background: #ECFDF5; border-color: var(--emerald); color: #065F46; }
+.lock-banner.assist { background: #EFF6FF; border-color: var(--blue); color: #1E40AF; }
+.lock-banner.miss { background: #FFF1F2; border-color: var(--crimson); color: #9F1239; }

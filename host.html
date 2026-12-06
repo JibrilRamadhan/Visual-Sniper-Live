@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host Projector — Visual Sniper Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/host.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="host-shell">
+    <!-- LOBBY TOPBAR -->
+    <header class="lobby-topbar" id="lobby-topbar">
+      <div class="host-brand">
+        <span>VISUAL SNIPER LIVE</span>
+        <span class="sync-badge" id="sync-badge">LOCAL MODE</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-ghost icon-sq" id="btn-lobby-sfx" title="Toggle SFX" aria-label="Toggle SFX"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+        <button type="button" class="btn btn-ghost icon-sq" id="btn-lobby-bgm" title="Toggle BGM" aria-label="Toggle BGM"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+        <a href="index.html" class="btn btn-ghost" style="min-height:36px;padding:4px 12px;">Home</a>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section class="lobby-grid" id="view-lobby">
+      <div class="lobby-panel">
+        <h2 style="margin:0;font-size:18px;">Session Setup</h2>
+        <div class="field-group">
+          <label for="sel-difficulty">Difficulty Mode</label>
+          <select id="sel-difficulty">
+            <option value="university" selected>University Mode (2-Step Grammar Crit)</option>
+            <option value="classic">Classic Mode (Vocab Only)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sel-theme">Theme Scene</label>
+          <select id="sel-theme"></select>
+        </div>
+        <div class="field-group">
+          <label for="sel-battle">Battle Mode</label>
+          <select id="sel-battle">
+            <option value="boss">Boss Raid (Co-op)</option>
+            <option value="duel">Tug-of-War Duel (Red vs Blue)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sel-prompt">Prompt Display</label>
+          <select id="sel-prompt">
+            <option value="word_voice">Context + Voice</option>
+            <option value="listening">Listening Only (Audio)</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field-group">
+            <label for="sel-timer">Timer</label>
+            <select id="sel-timer">
+              <option value="12">12s</option>
+              <option value="18" selected>18s</option>
+              <option value="25">25s</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sel-rounds">Rounds</label>
+            <select id="sel-rounds">
+              <option value="5">5 Rounds</option>
+              <option value="10" selected>10 Rounds</option>
+              <option value="15">15 Rounds</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-add-bots"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> Add 5 Demo Bots</button>
+        <button type="button" class="btn btn-indigo" id="btn-start-game" style="min-height:46px;font-size:15px;">START SESSION</button>
+      </div>
+
+      <div class="lobby-panel">
+        <div class="room-hero">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Classroom Code</div>
+            <div class="room-code-big tabular" id="lobby-room-code">------</div>
+            <div style="font-size:13px;font-weight:600;color:var(--muted);margin-top:4px;">
+              Scan QR or open <strong id="join-url-label" style="color:var(--ink);">play.html</strong>
+            </div>
+          </div>
+          <div class="qr-box" id="qr-box"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;font-size:15px;">Connected Players (<span id="player-count">0</span>)</h3>
+        </div>
+        <div class="roster-grid" id="roster-grid">
+          <div style="color:var(--muted);font-size:13px;">Waiting for students to join or add 5 demo bots to test solo...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE STAGE VIEW (100vh, ZERO SCROLL) -->
+    <section class="stage-wrap" id="view-stage" style="display:none;">
+      <header class="stage-hud">
+        <div class="hud-cluster-left">
+          <div class="hud-pill tabular" id="round-counter">R 1/10</div>
+          <div class="hud-pill" id="mode-pill" style="color:var(--indigo);">UNI</div>
+          <div class="hud-pill tabular" id="locked-counter"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg> <span id="locked-count-val">0/0</span></div>
+          <button type="button" class="btn btn-ghost icon-sq" id="btn-sfx" title="Toggle SFX" aria-label="Toggle SFX"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+          <button type="button" class="btn btn-ghost icon-sq" id="btn-bgm" title="Toggle BGM" aria-label="Toggle BGM"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+          <a href="index.html" class="btn btn-ghost icon-sq" title="Home" aria-label="Home"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/></svg></a>
+        </div>
+
+        <div class="prompt-pill">
+          <span class="grammar-tag" id="grammar-topic-badge">PAST PERFECT</span>
+          <div class="prompt-word" id="prompt-word">Loading...</div>
+          <span class="mono" style="font-size:12px;font-weight:700;color:var(--muted);" id="timer-sec">18s</span>
+          <button type="button" class="speak-circle" id="btn-replay-voice" aria-label="Replay Audio"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          <div class="prompt-timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+        </div>
+
+        <div class="hud-cluster-right">
+          <button type="button" class="btn btn-indigo" id="btn-force-reveal">REVEAL</button>
+        </div>
+      </header>
+
+      <div class="stage-viewport">
+        <div class="stage-16x9 host-stage-box" id="stage-box">
+          <img class="scene-img" id="host-scene-img" alt="Vocabulary Scene" style="display:none;" draggable="false">
+          <canvas class="stage-canvas" id="host-canvas"></canvas>
+
+          <!-- BOSS OWL TACTICAL OVERLAY -->
+          <div class="boss-float-badge bobbing" id="boss-float-badge" style="display:none;" title="Click Boss">
+            <div class="boss-taunt" id="boss-taunt">Eyes sharp!</div>
+            <canvas id="boss-mini-canvas" width="126" height="126"></canvas>
+            <div style="width:100%;display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+              <span>BOSS HP</span>
+              <span class="mono" id="boss-hp-text">1500</span>
+            </div>
+            <div class="boss-hp-track"><div class="boss-hp-fill" id="boss-hp-fill"></div></div>
+          </div>
+
+          <!-- TUG OF WAR OVERLAY -->
+          <div class="tug-float-badge" id="tug-float-badge" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <img id="tug-avatar-red" src="assets/sprites/avatar-red.webp" alt="Red Team" style="width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);object-fit:cover;">
+              <div style="flex:1;display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                <span style="color:var(--crimson);" id="tug-red-txt">RED 0</span>
+                <span style="color:var(--blue);" id="tug-blue-txt">0 BLUE</span>
+              </div>
+              <img id="tug-avatar-blue" src="assets/sprites/avatar-blue.webp" alt="Blue Team" style="width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);object-fit:cover;">
+            </div>
+            <div style="height:10px;background:var(--blue);border:1px solid var(--ink);border-radius:5px;overflow:hidden;">
+              <div id="tug-red-fill" style="height:100%;width:50%;background:var(--crimson);transition:width 0.25s ease;"></div>
+            </div>
+          </div>
+
+          <!-- ACADEMIC LEARNING CARD OVERLAY -->
+          <div class="learn-toast" id="learn-toast">
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <strong style="font-family:'Space Grotesk',sans-serif;font-size:19px;text-transform:capitalize;" id="learn-word">Mouse</strong>
+                <button type="button" class="speak-circle" id="btn-learn-speak" aria-label="Pronounce word" style="width:28px;height:28px;"><svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                <span style="font-size:13.5px;font-weight:700;color:var(--indigo);" id="learn-id">tetikus</span>
+                <span class="grammar-tag" id="learn-grammar-pill">Past Perfect</span>
+              </div>
+              <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px;" id="learn-sent"></div>
+              <div style="font-size:12px;color:var(--muted);margin-bottom:4px;" id="learn-grammar-exp"></div>
+              <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--emerald);" id="learn-metrics"></div>
+            </div>
+            <button type="button" class="btn btn-indigo" id="btn-next-round">Next Round <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section class="summary-wrap" id="view-summary" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="margin:0;font-size:28px;" id="summary-title">Session Complete</h1>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:14px;font-weight:600;" id="summary-sub"></p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn btn-green" id="btn-export-csv">Export CSV</button>
+          <button type="button" class="btn btn-indigo" id="btn-new-session">New Session</button>
+        </div>
+      </div>
+
+      <div class="podium-grid" id="podium-grid"></div>
+
+      <div>
+        <h3 style="margin:0 0 10px;font-size:16px;">Top 3 Weakest Grammar Topics</h3>
+        <div class="analytics-list" id="analytics-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/host.js"></script>
+</body>
+</html>

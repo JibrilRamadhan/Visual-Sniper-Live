@@ -1,0 +1,2542 @@
+{
+  "themes": [
+    {
+      "id": "tech",
+      "name": "Computer Setup",
+      "scene": "assets/scenes/theme_01_tech",
+      "hotspots": [
+        {
+          "id": "monitor",
+          "word": "monitor",
+          "indonesian": "layar monitor",
+          "sentence": "The designer adjusted the brightness on her wide monitor.",
+          "cloze": "The designer adjusted the brightness on her wide ___.",
+          "x": 0.354,
+          "y": 0.123,
+          "w": 0.207,
+          "h": 0.221,
+          "rot": -10,
+          "grammarTopic": "Passive Voice",
+          "contextPrompt": "All visual prompts are displayed clearly on the wide ________ during the quiz.",
+          "grammarQuestion": "Choose the Passive Voice form: 'The final scores ___ shown on the screen.'",
+          "grammarOptions": [
+            "are",
+            "is",
+            "has"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Plural subject 'scores' requires 'are + V3' in Present Simple Passive."
+        },
+        {
+          "id": "keyboard",
+          "word": "keyboard",
+          "indonesian": "papan ketik",
+          "sentence": "He typed the essay quickly on a mechanical keyboard.",
+          "cloze": "He typed the essay quickly on a mechanical ___.",
+          "x": 0.444,
+          "y": 0.451,
+          "w": 0.16,
+          "h": 0.077,
+          "rot": -18,
+          "grammarTopic": "Past Continuous",
+          "contextPrompt": "While he was typing the conclusion on the mechanical ________, the bell rang.",
+          "grammarQuestion": "Complete the Past Continuous: 'She ___ an essay when the power went out.'",
+          "grammarOptions": [
+            "wrote",
+            "was writing",
+            "has written"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Continuous (was/were + V-ing) shows an ongoing action interrupted in the past."
+        },
+        {
+          "id": "mouse",
+          "word": "mouse",
+          "indonesian": "tetikus",
+          "sentence": "Move the mouse to click the submit button on screen.",
+          "cloze": "Move the ___ to click the submit button on screen.",
+          "x": 0.6,
+          "y": 0.394,
+          "w": 0.053,
+          "h": 0.075,
+          "grammarTopic": "Conditional Type 2",
+          "contextPrompt": "If the wireless ________ stopped responding, you would need to use keyboard shortcuts.",
+          "grammarQuestion": "Complete the 2nd Conditional: 'If I ___ a better cursor, I would aim faster.'",
+          "grammarOptions": [
+            "had",
+            "have",
+            "will have"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 2 uses Past Simple (had) for hypothetical present situations."
+        },
+        {
+          "id": "webcam",
+          "word": "webcam",
+          "indonesian": "kamera web",
+          "sentence": "Check the webcam angle before the video call starts.",
+          "cloze": "Check the ___ angle before the video call starts.",
+          "x": 0.438,
+          "y": 0.087,
+          "w": 0.053,
+          "h": 0.041,
+          "rot": -13,
+          "grammarTopic": "Modals of Obligation",
+          "contextPrompt": "Students must adjust their ________ before the oral assessment begins.",
+          "grammarQuestion": "Choose the modal of obligation: 'You ___ test your camera prior to joining.'",
+          "grammarOptions": [
+            "should",
+            "must have",
+            "used to"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Should' gives clear practical advice or expectation."
+        },
+        {
+          "id": "microphone",
+          "word": "microphone",
+          "indonesian": "mikrofon",
+          "sentence": "Speak clearly into the microphone during the presentation.",
+          "cloze": "Speak clearly into the ___ during the presentation.",
+          "x": 0.64,
+          "y": 0.118,
+          "w": 0.037,
+          "h": 0.104,
+          "grammarTopic": "Passive Modal",
+          "contextPrompt": "Speak clearly because your voice will be recorded through the ________.",
+          "grammarQuestion": "Complete the Passive Modal: 'The audio level can ___ adjusted from the mixer.'",
+          "grammarOptions": [
+            "be",
+            "been",
+            "being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Passive modals use 'modal + be + V3'."
+        },
+        {
+          "id": "router",
+          "word": "router",
+          "indonesian": "perute wifi",
+          "sentence": "Restart the router if the wireless signal drops.",
+          "cloze": "Restart the ___ if the wireless signal drops.",
+          "x": 0.065,
+          "y": 0.495,
+          "w": 0.085,
+          "h": 0.133,
+          "rot": -20,
+          "grammarTopic": "Conditional Type 3",
+          "contextPrompt": "If the ________ had been restarted earlier, the connection would not have dropped.",
+          "grammarQuestion": "Complete the 3rd Conditional: 'If the signal had stayed strong, we ___ finished early.'",
+          "grammarOptions": [
+            "would have",
+            "will have",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 3 pairs 'had + V3' with 'would have + V3'."
+        },
+        {
+          "id": "usb_drive",
+          "word": "USB drive",
+          "indonesian": "kandar kilas USB",
+          "sentence": "Save a backup copy of your slides on a USB drive.",
+          "cloze": "Save a backup copy of your slides on a ___.",
+          "x": 0.235,
+          "y": 0.685,
+          "w": 0.051,
+          "h": 0.053,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before the system crashed, she had backed up her entire thesis onto the ________.",
+          "grammarQuestion": "Complete the Past Perfect form: 'Before the laptop froze, he ___ the slides.'",
+          "grammarOptions": [
+            "saved",
+            "had saved",
+            "has saved"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) expresses an action completed before another past action."
+        },
+        {
+          "id": "pc_tower",
+          "word": "PC tower",
+          "indonesian": "unit komputer",
+          "sentence": "The cooling fan inside the PC tower runs quietly.",
+          "cloze": "The cooling fan inside the ___ runs quietly.",
+          "x": 0.725,
+          "y": 0.051,
+          "w": 0.142,
+          "h": 0.298,
+          "grammarTopic": "Subject-Verb Agreement",
+          "contextPrompt": "The cooling fan inside the ________ runs quietly even under heavy load.",
+          "grammarQuestion": "Choose the correct verb: 'The set of fans inside the case ___ very quiet.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "The head subject 'The set' is singular, so it takes the singular verb 'is'."
+        },
+        {
+          "id": "headset",
+          "word": "headset",
+          "indonesian": "headset",
+          "sentence": "Put on your headset for the English listening section.",
+          "cloze": "Put on your ___ for the English listening section.",
+          "x": 0.665,
+          "y": 0.205,
+          "w": 0.065,
+          "h": 0.184,
+          "grammarTopic": "Gerund vs Infinitive",
+          "contextPrompt": "Avoid removing your ________ while the listening comprehension audio is playing.",
+          "grammarQuestion": "Choose the right form: 'She practiced ___ to native speakers every night.'",
+          "grammarOptions": [
+            "to listen",
+            "listening",
+            "listened"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "The verb 'practice' is followed by a gerund (-ing form)."
+        },
+        {
+          "id": "power_strip",
+          "word": "power strip",
+          "indonesian": "stopkontak",
+          "sentence": "Plug both the monitor and lamp into the power strip.",
+          "cloze": "Plug both the monitor and lamp into the ___.",
+          "x": 0.366,
+          "y": 0.651,
+          "w": 0.234,
+          "h": 0.09,
+          "rot": -21,
+          "grammarTopic": "Modal Deduction",
+          "contextPrompt": "Someone must have unplugged the ________ because none of the outlets have power.",
+          "grammarQuestion": "Express past certainty: 'He ___ turned off the switch before leaving.'",
+          "grammarOptions": [
+            "must have",
+            "should",
+            "can"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must have + V3' expresses strong logical deduction about the past."
+        },
+        {
+          "id": "speakers",
+          "word": "speakers",
+          "indonesian": "pengeras suara",
+          "sentence": "Adjust the volume knob on the stereo speakers.",
+          "cloze": "Adjust the volume knob on the stereo ___.",
+          "x": 0.585,
+          "y": 0.23,
+          "w": 0.059,
+          "h": 0.136,
+          "points": [
+            {
+              "x": 0.585,
+              "y": 0.246
+            },
+            {
+              "x": 0.614,
+              "y": 0.23
+            },
+            {
+              "x": 0.64,
+              "y": 0.25
+            },
+            {
+              "x": 0.644,
+              "y": 0.351
+            },
+            {
+              "x": 0.611,
+              "y": 0.366
+            },
+            {
+              "x": 0.586,
+              "y": 0.341
+            }
+          ],
+          "rot": 0,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By noon, the technician will have calibrated both studio ________ for the seminar.",
+          "grammarQuestion": "Complete the Future Perfect: 'By 2 PM, we ___ the sound check.'",
+          "grammarOptions": [
+            "will finish",
+            "will have finished",
+            "finished"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks completion before a future time."
+        },
+        {
+          "id": "swivel_chair",
+          "word": "swivel chair",
+          "indonesian": "kursi putar",
+          "sentence": "Sit comfortably in the ergonomic swivel chair.",
+          "cloze": "Sit comfortably in the ergonomic ___.",
+          "x": 0.58,
+          "y": 0.419,
+          "w": 0.25,
+          "h": 0.579,
+          "points": [
+            {
+              "x": 0.61,
+              "y": 0.993
+            },
+            {
+              "x": 0.58,
+              "y": 0.741
+            },
+            {
+              "x": 0.587,
+              "y": 0.675
+            },
+            {
+              "x": 0.609,
+              "y": 0.654
+            },
+            {
+              "x": 0.634,
+              "y": 0.67
+            },
+            {
+              "x": 0.677,
+              "y": 0.631
+            },
+            {
+              "x": 0.695,
+              "y": 0.547
+            },
+            {
+              "x": 0.708,
+              "y": 0.529
+            },
+            {
+              "x": 0.719,
+              "y": 0.533
+            },
+            {
+              "x": 0.727,
+              "y": 0.513
+            },
+            {
+              "x": 0.756,
+              "y": 0.488
+            },
+            {
+              "x": 0.796,
+              "y": 0.446
+            },
+            {
+              "x": 0.817,
+              "y": 0.419
+            },
+            {
+              "x": 0.824,
+              "y": 0.423
+            },
+            {
+              "x": 0.793,
+              "y": 0.608
+            },
+            {
+              "x": 0.8,
+              "y": 0.681
+            },
+            {
+              "x": 0.803,
+              "y": 0.722
+            },
+            {
+              "x": 0.789,
+              "y": 0.773
+            },
+            {
+              "x": 0.783,
+              "y": 0.811
+            },
+            {
+              "x": 0.764,
+              "y": 0.839
+            },
+            {
+              "x": 0.764,
+              "y": 0.9
+            },
+            {
+              "x": 0.818,
+              "y": 0.92
+            },
+            {
+              "x": 0.83,
+              "y": 0.95
+            },
+            {
+              "x": 0.823,
+              "y": 0.973
+            },
+            {
+              "x": 0.787,
+              "y": 0.998
+            }
+          ],
+          "rot": 0,
+          "grammarTopic": "Concessive Clause",
+          "contextPrompt": "Although the ________ looked compact, it offered strong lumbar support.",
+          "grammarQuestion": "Choose the right connector: '___ sitting for three hours, he felt comfortable.'",
+          "grammarOptions": [
+            "Although",
+            "Despite",
+            "Because"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'Despite' precedes a gerund/noun phrase, whereas 'Although' precedes a clause."
+        },
+        {
+          "id": "speakers",
+          "word": "speakers",
+          "indonesian": "pengeras suara",
+          "sentence": "Adjust the volume knob on the stereo speakers.",
+          "cloze": "Adjust the volume knob on the stereo ___.",
+          "x": 0.296,
+          "y": 0.364,
+          "w": 0.068,
+          "h": 0.149,
+          "points": [
+            {
+              "x": 0.297,
+              "y": 0.399
+            },
+            {
+              "x": 0.296,
+              "y": 0.383
+            },
+            {
+              "x": 0.327,
+              "y": 0.364
+            },
+            {
+              "x": 0.36,
+              "y": 0.392
+            },
+            {
+              "x": 0.364,
+              "y": 0.49
+            },
+            {
+              "x": 0.328,
+              "y": 0.513
+            },
+            {
+              "x": 0.318,
+              "y": 0.508
+            }
+          ],
+          "rot": 0,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By noon, the technician will have calibrated both studio ________ for the seminar.",
+          "grammarQuestion": "Complete the Future Perfect: 'By 2 PM, we ___ the sound check.'",
+          "grammarOptions": [
+            "will finish",
+            "will have finished",
+            "finished"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks completion before a future time."
+        },
+        {
+          "id": "laptop",
+          "word": "laptop",
+          "indonesian": "laptop",
+          "sentence": "She carried her laptop to the campus library.",
+          "cloze": "She carried her ___ to the campus library.",
+          "x": 0.218,
+          "y": 0.398,
+          "w": 0.181,
+          "h": 0.283,
+          "points": [
+            {
+              "x": 0.218,
+              "y": 0.481
+            },
+            {
+              "x": 0.302,
+              "y": 0.398
+            },
+            {
+              "x": 0.32,
+              "y": 0.535
+            },
+            {
+              "x": 0.399,
+              "y": 0.572
+            },
+            {
+              "x": 0.32,
+              "y": 0.681
+            },
+            {
+              "x": 0.237,
+              "y": 0.631
+            }
+          ],
+          "rot": 0,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before she entered the lecture hall, she had already charged her ________.",
+          "grammarQuestion": "Complete the Past Perfect: 'By the time class started, he ___ his slides.'",
+          "grammarOptions": [
+            "opened",
+            "had opened",
+            "opens"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) marks an action completed before another past action."
+        },
+        {
+          "id": "smartphone",
+          "word": "smartphone",
+          "indonesian": "ponsel pintar",
+          "sentence": "He scanned the QR code with his smartphone.",
+          "cloze": "He scanned the QR code with his ___.",
+          "x": 0.179,
+          "y": 0.576,
+          "w": 0.051,
+          "h": 0.133,
+          "points": [
+            {
+              "x": 0.179,
+              "y": 0.601
+            },
+            {
+              "x": 0.207,
+              "y": 0.576
+            },
+            {
+              "x": 0.23,
+              "y": 0.681
+            },
+            {
+              "x": 0.21,
+              "y": 0.706
+            },
+            {
+              "x": 0.206,
+              "y": 0.709
+            }
+          ],
+          "rot": 0,
+          "grammarTopic": "Relative Clause",
+          "contextPrompt": "The ________ that rests on the stand is used to scan the classroom QR code.",
+          "grammarQuestion": "Choose the relative pronoun: 'The device ___ students use to join must stay charged.'",
+          "grammarOptions": [
+            "who",
+            "that",
+            "whose"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'That' (or 'which') refers to inanimate objects in defining relative clauses."
+        },
+        {
+          "id": "desk_lamp",
+          "word": "desk lamp",
+          "indonesian": "lampu meja",
+          "sentence": "Turn on the desk lamp when studying late at night.",
+          "cloze": "Turn on the ___ when studying late at night.",
+          "x": 0.134,
+          "y": 0.307,
+          "w": 0.134,
+          "h": 0.26,
+          "points": [
+            {
+              "x": 0.152,
+              "y": 0.567
+            },
+            {
+              "x": 0.152,
+              "y": 0.508
+            },
+            {
+              "x": 0.15,
+              "y": 0.389
+            },
+            {
+              "x": 0.134,
+              "y": 0.366
+            },
+            {
+              "x": 0.138,
+              "y": 0.349
+            },
+            {
+              "x": 0.242,
+              "y": 0.307
+            },
+            {
+              "x": 0.255,
+              "y": 0.321
+            },
+            {
+              "x": 0.268,
+              "y": 0.424
+            },
+            {
+              "x": 0.217,
+              "y": 0.469
+            },
+            {
+              "x": 0.225,
+              "y": 0.553
+            },
+            {
+              "x": 0.206,
+              "y": 0.565
+            }
+          ],
+          "rot": 0,
+          "grammarTopic": "Reported Speech",
+          "contextPrompt": "He mentioned that the ________ was illuminating the entire study corner.",
+          "grammarQuestion": "Convert to Reported Speech: She said, 'I need more light.' -> She said she ___ more light.",
+          "grammarOptions": [
+            "needed",
+            "needs",
+            "will need"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Present Simple shifts back to Past Simple in reported speech."
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Modern Office",
+      "scene": "assets/scenes/theme_02_office",
+      "hotspots": [
+        {
+          "id": "printer",
+          "word": "printer",
+          "indonesian": "mesin cetak",
+          "sentence": "Please refill the paper tray in the office printer.",
+          "cloze": "Please refill the paper tray in the office ___.",
+          "x": 0.06,
+          "y": 0.42,
+          "w": 0.14,
+          "h": 0.18,
+          "grammarTopic": "Reported Speech",
+          "contextPrompt": "The instructor reminded everyone to check the ________ before leaving.",
+          "grammarQuestion": "Convert to Reported Speech: He said, 'I am testing it now.' -> He said he ___ it then.",
+          "grammarOptions": [
+            "is testing",
+            "was testing",
+            "tested"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "In reported speech after a past reporting verb, Present Continuous shifts back to Past Continuous."
+        },
+        {
+          "id": "stapler",
+          "word": "stapler",
+          "indonesian": "stepler",
+          "sentence": "Use the stapler to fasten the printed handouts together.",
+          "cloze": "Use the ___ to fasten the printed handouts together.",
+          "x": 0.26,
+          "y": 0.56,
+          "w": 0.08,
+          "h": 0.08,
+          "grammarTopic": "Gerund vs Infinitive",
+          "contextPrompt": "Avoid touching the ________ while the supervisor is still calibrating it.",
+          "grammarQuestion": "Choose the correct verb form: 'They finished ___ the layout ten minutes ago.'",
+          "grammarOptions": [
+            "to adjust",
+            "adjusting",
+            "adjust"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "The verb 'finish' is always followed by a gerund (-ing form), never a to-infinitive."
+        },
+        {
+          "id": "whiteboard",
+          "word": "whiteboard",
+          "indonesian": "papan tulis",
+          "sentence": "The team sketched the project timeline on the whiteboard.",
+          "cloze": "The team sketched the project timeline on the ___.",
+          "x": 0.3,
+          "y": 0.1,
+          "w": 0.32,
+          "h": 0.26,
+          "grammarTopic": "Present Perfect",
+          "contextPrompt": "Have you noticed how the ________ has improved everyone's workflow this semester?",
+          "grammarQuestion": "Complete the Present Perfect: 'The students ___ used this setup since September.'",
+          "grammarOptions": [
+            "have",
+            "has",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Plural subject 'The students' takes 'have + V3' for an action continuing from past to present."
+        },
+        {
+          "id": "calendar",
+          "word": "calendar",
+          "indonesian": "kalender",
+          "sentence": "Mark the exam deadline on the wall calendar.",
+          "cloze": "Mark the exam deadline on the wall ___.",
+          "x": 0.66,
+          "y": 0.12,
+          "w": 0.11,
+          "h": 0.16,
+          "grammarTopic": "Past Continuous",
+          "contextPrompt": "While the presenter was adjusting the ________, the projector suddenly flickered.",
+          "grammarQuestion": "Choose the interrupted past form: 'I ___ the report when the Wi-Fi dropped.'",
+          "grammarOptions": [
+            "typed",
+            "was typing",
+            "have typed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Continuous (was/were + V-ing) describes an ongoing action interrupted by a Past Simple event."
+        },
+        {
+          "id": "briefcase",
+          "word": "briefcase",
+          "indonesian": "tas kerja",
+          "sentence": "He placed the signed contracts inside his briefcase.",
+          "cloze": "He placed the signed contracts inside his ___.",
+          "x": 0.14,
+          "y": 0.68,
+          "w": 0.13,
+          "h": 0.18,
+          "grammarTopic": "Modals of Obligation",
+          "contextPrompt": "You ought to inspect the ________ carefully before submitting the checklist.",
+          "grammarQuestion": "Choose the accurate modal: 'Candidates ___ bring their student ID to the exam room.'",
+          "grammarOptions": [
+            "must",
+            "might have",
+            "used to"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must' expresses a strict institutional rule or obligation."
+        },
+        {
+          "id": "coffee_mug",
+          "word": "coffee mug",
+          "indonesian": "cangkir kopi",
+          "sentence": "A warm coffee mug sat beside her notebook.",
+          "cloze": "A warm ___ sat beside her notebook.",
+          "x": 0.56,
+          "y": 0.54,
+          "w": 0.07,
+          "h": 0.1,
+          "grammarTopic": "Passive Modal",
+          "contextPrompt": "The ________ should be placed in a safe spot as soon as the session ends.",
+          "grammarQuestion": "Complete the Passive Modal: 'These guidelines must ___ followed by all participants.'",
+          "grammarOptions": [
+            "be",
+            "been",
+            "being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Passive modals always follow the structure: modal + be + past participle (V3)."
+        },
+        {
+          "id": "filing_cabinet",
+          "word": "filing cabinet",
+          "indonesian": "lemari arsip",
+          "sentence": "All student records are stored in the filing cabinet.",
+          "cloze": "All student records are stored in the ___.",
+          "x": 0.82,
+          "y": 0.32,
+          "w": 0.13,
+          "h": 0.36,
+          "grammarTopic": "Conditional Type 3",
+          "contextPrompt": "If we had checked the ________ earlier, we would not have missed the cue.",
+          "grammarQuestion": "Complete the 3rd Conditional: 'If they had arrived on time, they ___ seen the demo.'",
+          "grammarOptions": [
+            "would have",
+            "will have",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 3 uses 'would have + V3' in the main clause for unreal past results."
+        },
+        {
+          "id": "sticky_notes",
+          "word": "sticky notes",
+          "indonesian": "kertas tempel",
+          "sentence": "She wrote a quick reminder on yellow sticky notes.",
+          "cloze": "She wrote a quick reminder on yellow ___.",
+          "x": 0.38,
+          "y": 0.55,
+          "w": 0.08,
+          "h": 0.08,
+          "grammarTopic": "Subject-Verb Agreement",
+          "contextPrompt": "Neither the manual nor the ________ was damaged during the campus move.",
+          "grammarQuestion": "Choose the correct verb: 'A box of spare cables ___ sitting under the table.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "The head noun 'A box' is singular, so it takes the singular verb 'is'."
+        },
+        {
+          "id": "trash_bin",
+          "word": "trash bin",
+          "indonesian": "tempat sampah",
+          "sentence": "Toss the scrap paper into the recycling trash bin.",
+          "cloze": "Toss the scrap paper into the recycling ___.",
+          "x": 0.72,
+          "y": 0.68,
+          "w": 0.09,
+          "h": 0.2,
+          "grammarTopic": "Concessive Clause",
+          "contextPrompt": "Although the ________ looked simple, it played a crucial role in the experiment.",
+          "grammarQuestion": "Choose the correct connector: '___ the heavy rain, the outdoor session continued.'",
+          "grammarOptions": [
+            "Although",
+            "Despite",
+            "However"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'Despite' is followed by a noun phrase, whereas 'Although' requires a full subject + verb clause."
+        },
+        {
+          "id": "wall_clock",
+          "word": "wall clock",
+          "indonesian": "jam dinding",
+          "sentence": "The wall clock showed ten minutes until the meeting.",
+          "cloze": "The ___ showed ten minutes until the meeting.",
+          "x": 0.14,
+          "y": 0.12,
+          "w": 0.09,
+          "h": 0.14,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before the session ended, the student had already checked the ________.",
+          "grammarQuestion": "Complete the Past Perfect form: 'Before the file disappeared, she ___ a backup.'",
+          "grammarOptions": [
+            "saved",
+            "had saved",
+            "has saved"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) describes an action completed before another past event."
+        },
+        {
+          "id": "desk_phone",
+          "word": "desk phone",
+          "indonesian": "telepon meja",
+          "sentence": "Answer the desk phone when reception calls.",
+          "cloze": "Answer the ___ when reception calls.",
+          "x": 0.65,
+          "y": 0.52,
+          "w": 0.1,
+          "h": 0.11,
+          "grammarTopic": "Passive Voice",
+          "contextPrompt": "Every morning, the ________ is prepared carefully before class begins.",
+          "grammarQuestion": "Choose the correct Passive Voice form: 'All equipment ___ inspected by the lab assistant.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Uncountable or singular nouns take singular auxiliary 'is + V3' in Present Simple Passive."
+        },
+        {
+          "id": "folder",
+          "word": "folder",
+          "indonesian": "map berkas",
+          "sentence": "Keep the lab reports organized inside a folder.",
+          "cloze": "Keep the lab reports organized inside a ___.",
+          "x": 0.48,
+          "y": 0.56,
+          "w": 0.07,
+          "h": 0.09,
+          "grammarTopic": "Conditional Type 2",
+          "contextPrompt": "If we had a spare ________ right now, we would finish the task much faster.",
+          "grammarQuestion": "Complete the 2nd Conditional: 'If the team ___ earlier, they would avoid the delay.'",
+          "grammarOptions": [
+            "starts",
+            "started",
+            "would start"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Conditional Type 2 uses Past Simple (V2) in the if-clause for unreal present situations."
+        },
+        {
+          "id": "paper_clip",
+          "word": "paper clip",
+          "indonesian": "penjepit kertas",
+          "sentence": "Attach the receipt with a small metal paper clip.",
+          "cloze": "Attach the receipt with a small metal ___.",
+          "x": 0.32,
+          "y": 0.64,
+          "w": 0.05,
+          "h": 0.06,
+          "grammarTopic": "Relative Clause",
+          "contextPrompt": "The ________ that sits in plain view is essential for today's demonstration.",
+          "grammarQuestion": "Choose the correct relative pronoun: 'The tool ___ we borrowed yesterday works well.'",
+          "grammarOptions": [
+            "who",
+            "which",
+            "where"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Use 'which' (or 'that') to refer to objects and things in a defining relative clause."
+        },
+        {
+          "id": "calculator",
+          "word": "calculator",
+          "indonesian": "kalkulator",
+          "sentence": "Check the total budget using a calculator.",
+          "cloze": "Check the total budget using a ___.",
+          "x": 0.22,
+          "y": 0.44,
+          "w": 0.07,
+          "h": 0.09,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By 5 PM today, the team will have set up the ________ for the final presentation.",
+          "grammarQuestion": "Complete the Future Perfect: 'By next Friday, we ___ all ten modules.'",
+          "grammarOptions": [
+            "will complete",
+            "will have completed",
+            "completed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks an action finished before a future deadline."
+        },
+        {
+          "id": "bookshelf",
+          "word": "bookshelf",
+          "indonesian": "rak buku",
+          "sentence": "The reference manuals are lined up on the bookshelf.",
+          "cloze": "The reference manuals are lined up on the ___.",
+          "x": 0.78,
+          "y": 0.08,
+          "w": 0.17,
+          "h": 0.22,
+          "grammarTopic": "Modal Deduction",
+          "contextPrompt": "Someone must have left the ________ here after the morning workshop.",
+          "grammarQuestion": "Express strong past certainty: 'She ___ forgotten her notes because the desk is empty.'",
+          "grammarOptions": [
+            "must have",
+            "should",
+            "can have"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must have + V3' expresses strong logical deduction about a past event."
+        }
+      ]
+    },
+    {
+      "id": "mountain",
+      "name": "Mountain Camp",
+      "scene": "assets/scenes/theme_03_mountain",
+      "hotspots": [
+        {
+          "id": "tent",
+          "word": "tent",
+          "indonesian": "tenda",
+          "sentence": "We pitched our waterproof tent before sunset.",
+          "cloze": "We pitched our waterproof ___ before sunset.",
+          "x": 0.12,
+          "y": 0.48,
+          "w": 0.2,
+          "h": 0.24,
+          "grammarTopic": "Present Perfect",
+          "contextPrompt": "Have you noticed how the ________ has improved everyone's workflow this semester?",
+          "grammarQuestion": "Complete the Present Perfect: 'The students ___ used this setup since September.'",
+          "grammarOptions": [
+            "have",
+            "has",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Plural subject 'The students' takes 'have + V3' for an action continuing from past to present."
+        },
+        {
+          "id": "campfire",
+          "word": "campfire",
+          "indonesian": "api unggun",
+          "sentence": "Everyone gathered around the warm campfire.",
+          "cloze": "Everyone gathered around the warm ___.",
+          "x": 0.42,
+          "y": 0.62,
+          "w": 0.14,
+          "h": 0.18,
+          "grammarTopic": "Past Continuous",
+          "contextPrompt": "While the presenter was adjusting the ________, the projector suddenly flickered.",
+          "grammarQuestion": "Choose the interrupted past form: 'I ___ the report when the Wi-Fi dropped.'",
+          "grammarOptions": [
+            "typed",
+            "was typing",
+            "have typed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Continuous (was/were + V-ing) describes an ongoing action interrupted by a Past Simple event."
+        },
+        {
+          "id": "backpack",
+          "word": "backpack",
+          "indonesian": "ransel",
+          "sentence": "Pack extra water and snacks inside your backpack.",
+          "cloze": "Pack extra water and snacks inside your ___.",
+          "x": 0.33,
+          "y": 0.54,
+          "w": 0.08,
+          "h": 0.16,
+          "grammarTopic": "Modals of Obligation",
+          "contextPrompt": "You ought to inspect the ________ carefully before submitting the checklist.",
+          "grammarQuestion": "Choose the accurate modal: 'Candidates ___ bring their student ID to the exam room.'",
+          "grammarOptions": [
+            "must",
+            "might have",
+            "used to"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must' expresses a strict institutional rule or obligation."
+        },
+        {
+          "id": "compass",
+          "word": "compass",
+          "indonesian": "kompas",
+          "sentence": "Use a compass to find which direction is north.",
+          "cloze": "Use a ___ to find which direction is north.",
+          "x": 0.6,
+          "y": 0.72,
+          "w": 0.06,
+          "h": 0.09,
+          "grammarTopic": "Passive Modal",
+          "contextPrompt": "The ________ should be placed in a safe spot as soon as the session ends.",
+          "grammarQuestion": "Complete the Passive Modal: 'These guidelines must ___ followed by all participants.'",
+          "grammarOptions": [
+            "be",
+            "been",
+            "being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Passive modals always follow the structure: modal + be + past participle (V3)."
+        },
+        {
+          "id": "flashlight",
+          "word": "flashlight",
+          "indonesian": "senter",
+          "sentence": "Bring a bright flashlight for walking on the trail at night.",
+          "cloze": "Bring a bright ___ for walking on the trail at night.",
+          "x": 0.68,
+          "y": 0.7,
+          "w": 0.08,
+          "h": 0.08,
+          "grammarTopic": "Conditional Type 3",
+          "contextPrompt": "If we had checked the ________ earlier, we would not have missed the cue.",
+          "grammarQuestion": "Complete the 3rd Conditional: 'If they had arrived on time, they ___ seen the demo.'",
+          "grammarOptions": [
+            "would have",
+            "will have",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 3 uses 'would have + V3' in the main clause for unreal past results."
+        },
+        {
+          "id": "pine_tree",
+          "word": "pine tree",
+          "indonesian": "pohon pinus",
+          "sentence": "A tall pine tree shaded the campsite.",
+          "cloze": "A tall ___ shaded the campsite.",
+          "x": 0.05,
+          "y": 0.12,
+          "w": 0.14,
+          "h": 0.34,
+          "grammarTopic": "Subject-Verb Agreement",
+          "contextPrompt": "Neither the manual nor the ________ was damaged during the campus move.",
+          "grammarQuestion": "Choose the correct verb: 'A box of spare cables ___ sitting under the table.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "The head noun 'A box' is singular, so it takes the singular verb 'is'."
+        },
+        {
+          "id": "summit",
+          "word": "summit",
+          "indonesian": "puncak gunung",
+          "sentence": "We reached the snowy mountain summit at dawn.",
+          "cloze": "We reached the snowy mountain ___ at dawn.",
+          "x": 0.38,
+          "y": 0.08,
+          "w": 0.24,
+          "h": 0.22,
+          "grammarTopic": "Concessive Clause",
+          "contextPrompt": "Although the ________ looked simple, it played a crucial role in the experiment.",
+          "grammarQuestion": "Choose the correct connector: '___ the heavy rain, the outdoor session continued.'",
+          "grammarOptions": [
+            "Although",
+            "Despite",
+            "However"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'Despite' is followed by a noun phrase, whereas 'Although' requires a full subject + verb clause."
+        },
+        {
+          "id": "waterfall",
+          "word": "waterfall",
+          "indonesian": "air terjun",
+          "sentence": "Fresh water cascaded down the rocky waterfall.",
+          "cloze": "Fresh water cascaded down the rocky ___.",
+          "x": 0.74,
+          "y": 0.24,
+          "w": 0.16,
+          "h": 0.28,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before the session ended, the student had already checked the ________.",
+          "grammarQuestion": "Complete the Past Perfect form: 'Before the file disappeared, she ___ a backup.'",
+          "grammarOptions": [
+            "saved",
+            "had saved",
+            "has saved"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) describes an action completed before another past event."
+        },
+        {
+          "id": "hiking_boots",
+          "word": "hiking boots",
+          "indonesian": "sepatu gunung",
+          "sentence": "Sturdy hiking boots protect your ankles on steep paths.",
+          "cloze": "Sturdy ___ protect your ankles on steep paths.",
+          "x": 0.26,
+          "y": 0.74,
+          "w": 0.09,
+          "h": 0.12,
+          "grammarTopic": "Passive Voice",
+          "contextPrompt": "Every morning, the ________ is prepared carefully before class begins.",
+          "grammarQuestion": "Choose the correct Passive Voice form: 'All equipment ___ inspected by the lab assistant.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Uncountable or singular nouns take singular auxiliary 'is + V3' in Present Simple Passive."
+        },
+        {
+          "id": "sleeping_bag",
+          "word": "sleeping bag",
+          "indonesian": "kantong tidur",
+          "sentence": "Zip up your sleeping bag to stay warm overnight.",
+          "cloze": "Zip up your ___ to stay warm overnight.",
+          "x": 0.08,
+          "y": 0.72,
+          "w": 0.14,
+          "h": 0.12,
+          "grammarTopic": "Conditional Type 2",
+          "contextPrompt": "If we had a spare ________ right now, we would finish the task much faster.",
+          "grammarQuestion": "Complete the 2nd Conditional: 'If the team ___ earlier, they would avoid the delay.'",
+          "grammarOptions": [
+            "starts",
+            "started",
+            "would start"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Conditional Type 2 uses Past Simple (V2) in the if-clause for unreal present situations."
+        },
+        {
+          "id": "lantern",
+          "word": "lantern",
+          "indonesian": "lentera",
+          "sentence": "Hang the lantern outside the tent entrance.",
+          "cloze": "Hang the ___ outside the tent entrance.",
+          "x": 0.32,
+          "y": 0.38,
+          "w": 0.07,
+          "h": 0.12,
+          "grammarTopic": "Relative Clause",
+          "contextPrompt": "The ________ that sits in plain view is essential for today's demonstration.",
+          "grammarQuestion": "Choose the correct relative pronoun: 'The tool ___ we borrowed yesterday works well.'",
+          "grammarOptions": [
+            "who",
+            "which",
+            "where"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Use 'which' (or 'that') to refer to objects and things in a defining relative clause."
+        },
+        {
+          "id": "trail_sign",
+          "word": "trail sign",
+          "indonesian": "petunjuk jalur",
+          "sentence": "Read the wooden trail sign before choosing a path.",
+          "cloze": "Read the wooden ___ before choosing a path.",
+          "x": 0.58,
+          "y": 0.42,
+          "w": 0.1,
+          "h": 0.18,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By 5 PM today, the team will have set up the ________ for the final presentation.",
+          "grammarQuestion": "Complete the Future Perfect: 'By next Friday, we ___ all ten modules.'",
+          "grammarOptions": [
+            "will complete",
+            "will have completed",
+            "completed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks an action finished before a future deadline."
+        },
+        {
+          "id": "binoculars",
+          "word": "binoculars",
+          "indonesian": "teropong",
+          "sentence": "Look through the binoculars to spot eagles in the valley.",
+          "cloze": "Look through the ___ to spot eagles in the valley.",
+          "x": 0.78,
+          "y": 0.68,
+          "w": 0.09,
+          "h": 0.1,
+          "grammarTopic": "Modal Deduction",
+          "contextPrompt": "Someone must have left the ________ here after the morning workshop.",
+          "grammarQuestion": "Express strong past certainty: 'She ___ forgotten her notes because the desk is empty.'",
+          "grammarOptions": [
+            "must have",
+            "should",
+            "can have"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must have + V3' expresses strong logical deduction about a past event."
+        },
+        {
+          "id": "thermos",
+          "word": "thermos",
+          "indonesian": "termos",
+          "sentence": "Pour hot tea from the insulated thermos.",
+          "cloze": "Pour hot tea from the insulated ___.",
+          "x": 0.52,
+          "y": 0.74,
+          "w": 0.06,
+          "h": 0.12,
+          "grammarTopic": "Reported Speech",
+          "contextPrompt": "The instructor reminded everyone to check the ________ before leaving.",
+          "grammarQuestion": "Convert to Reported Speech: He said, 'I am testing it now.' -> He said he ___ it then.",
+          "grammarOptions": [
+            "is testing",
+            "was testing",
+            "tested"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "In reported speech after a past reporting verb, Present Continuous shifts back to Past Continuous."
+        },
+        {
+          "id": "bridge",
+          "word": "wooden bridge",
+          "indonesian": "jembatan kayu",
+          "sentence": "Cross the stream carefully over the wooden bridge.",
+          "cloze": "Cross the stream carefully over the ___.",
+          "x": 0.7,
+          "y": 0.52,
+          "w": 0.2,
+          "h": 0.14,
+          "grammarTopic": "Gerund vs Infinitive",
+          "contextPrompt": "Avoid touching the ________ while the supervisor is still calibrating it.",
+          "grammarQuestion": "Choose the correct verb form: 'They finished ___ the layout ten minutes ago.'",
+          "grammarOptions": [
+            "to adjust",
+            "adjusting",
+            "adjust"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "The verb 'finish' is always followed by a gerund (-ing form), never a to-infinitive."
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "scene": "assets/scenes/theme_04_kitchen",
+      "hotspots": [
+        {
+          "id": "refrigerator",
+          "word": "refrigerator",
+          "indonesian": "kulkas",
+          "sentence": "Store fresh milk and vegetables inside the refrigerator.",
+          "cloze": "Store fresh milk and vegetables inside the ___.",
+          "x": 0.06,
+          "y": 0.16,
+          "w": 0.16,
+          "h": 0.56,
+          "grammarTopic": "Gerund vs Infinitive",
+          "contextPrompt": "Avoid touching the ________ while the supervisor is still calibrating it.",
+          "grammarQuestion": "Choose the correct verb form: 'They finished ___ the layout ten minutes ago.'",
+          "grammarOptions": [
+            "to adjust",
+            "adjusting",
+            "adjust"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "The verb 'finish' is always followed by a gerund (-ing form), never a to-infinitive."
+        },
+        {
+          "id": "stove",
+          "word": "stove",
+          "indonesian": "kompor",
+          "sentence": "Turn off the stove as soon as the soup boils.",
+          "cloze": "Turn off the ___ as soon as the soup boils.",
+          "x": 0.28,
+          "y": 0.44,
+          "w": 0.18,
+          "h": 0.28,
+          "grammarTopic": "Present Perfect",
+          "contextPrompt": "Have you noticed how the ________ has improved everyone's workflow this semester?",
+          "grammarQuestion": "Complete the Present Perfect: 'The students ___ used this setup since September.'",
+          "grammarOptions": [
+            "have",
+            "has",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Plural subject 'The students' takes 'have + V3' for an action continuing from past to present."
+        },
+        {
+          "id": "frying_pan",
+          "word": "frying pan",
+          "indonesian": "wajan penggorengan",
+          "sentence": "Heat a little oil in the frying pan.",
+          "cloze": "Heat a little oil in the ___.",
+          "x": 0.3,
+          "y": 0.36,
+          "w": 0.12,
+          "h": 0.08,
+          "grammarTopic": "Past Continuous",
+          "contextPrompt": "While the presenter was adjusting the ________, the projector suddenly flickered.",
+          "grammarQuestion": "Choose the interrupted past form: 'I ___ the report when the Wi-Fi dropped.'",
+          "grammarOptions": [
+            "typed",
+            "was typing",
+            "have typed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Continuous (was/were + V-ing) describes an ongoing action interrupted by a Past Simple event."
+        },
+        {
+          "id": "blender",
+          "word": "blender",
+          "indonesian": "blender",
+          "sentence": "Use the blender to make a banana smoothie.",
+          "cloze": "Use the ___ to make a banana smoothie.",
+          "x": 0.5,
+          "y": 0.34,
+          "w": 0.08,
+          "h": 0.16,
+          "grammarTopic": "Modals of Obligation",
+          "contextPrompt": "You ought to inspect the ________ carefully before submitting the checklist.",
+          "grammarQuestion": "Choose the accurate modal: 'Candidates ___ bring their student ID to the exam room.'",
+          "grammarOptions": [
+            "must",
+            "might have",
+            "used to"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must' expresses a strict institutional rule or obligation."
+        },
+        {
+          "id": "kettle",
+          "word": "kettle",
+          "indonesian": "teko air",
+          "sentence": "Boil water in the kettle for morning tea.",
+          "cloze": "Boil water in the ___ for morning tea.",
+          "x": 0.42,
+          "y": 0.36,
+          "w": 0.07,
+          "h": 0.09,
+          "grammarTopic": "Passive Modal",
+          "contextPrompt": "The ________ should be placed in a safe spot as soon as the session ends.",
+          "grammarQuestion": "Complete the Passive Modal: 'These guidelines must ___ followed by all participants.'",
+          "grammarOptions": [
+            "be",
+            "been",
+            "being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Passive modals always follow the structure: modal + be + past participle (V3)."
+        },
+        {
+          "id": "cutting_board",
+          "word": "cutting board",
+          "indonesian": "talenan",
+          "sentence": "Slice the carrots neatly on the wooden cutting board.",
+          "cloze": "Slice the carrots neatly on the wooden ___.",
+          "x": 0.6,
+          "y": 0.48,
+          "w": 0.12,
+          "h": 0.09,
+          "grammarTopic": "Conditional Type 3",
+          "contextPrompt": "If we had checked the ________ earlier, we would not have missed the cue.",
+          "grammarQuestion": "Complete the 3rd Conditional: 'If they had arrived on time, they ___ seen the demo.'",
+          "grammarOptions": [
+            "would have",
+            "will have",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 3 uses 'would have + V3' in the main clause for unreal past results."
+        },
+        {
+          "id": "chef_knife",
+          "word": "knife",
+          "indonesian": "pisau dapur",
+          "sentence": "Handle the sharp knife carefully while chopping.",
+          "cloze": "Handle the sharp ___ carefully while chopping.",
+          "x": 0.62,
+          "y": 0.4,
+          "w": 0.08,
+          "h": 0.06,
+          "grammarTopic": "Subject-Verb Agreement",
+          "contextPrompt": "Neither the manual nor the ________ was damaged during the campus move.",
+          "grammarQuestion": "Choose the correct verb: 'A box of spare cables ___ sitting under the table.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "The head noun 'A box' is singular, so it takes the singular verb 'is'."
+        },
+        {
+          "id": "sink",
+          "word": "sink",
+          "indonesian": "wastafel",
+          "sentence": "Rinse the dishes in the kitchen sink.",
+          "cloze": "Rinse the dishes in the kitchen ___.",
+          "x": 0.74,
+          "y": 0.44,
+          "w": 0.18,
+          "h": 0.16,
+          "grammarTopic": "Concessive Clause",
+          "contextPrompt": "Although the ________ looked simple, it played a crucial role in the experiment.",
+          "grammarQuestion": "Choose the correct connector: '___ the heavy rain, the outdoor session continued.'",
+          "grammarOptions": [
+            "Although",
+            "Despite",
+            "However"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'Despite' is followed by a noun phrase, whereas 'Although' requires a full subject + verb clause."
+        },
+        {
+          "id": "microwave",
+          "word": "microwave",
+          "indonesian": "oven gelombang mikro",
+          "sentence": "Reheat your lunch for two minutes in the microwave.",
+          "cloze": "Reheat your lunch for two minutes in the ___.",
+          "x": 0.52,
+          "y": 0.14,
+          "w": 0.16,
+          "h": 0.14,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before the session ended, the student had already checked the ________.",
+          "grammarQuestion": "Complete the Past Perfect form: 'Before the file disappeared, she ___ a backup.'",
+          "grammarOptions": [
+            "saved",
+            "had saved",
+            "has saved"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) describes an action completed before another past event."
+        },
+        {
+          "id": "toaster",
+          "word": "toaster",
+          "indonesian": "pemanggang roti",
+          "sentence": "Pop two slices of bread into the toaster.",
+          "cloze": "Pop two slices of bread into the ___.",
+          "x": 0.24,
+          "y": 0.34,
+          "w": 0.07,
+          "h": 0.09,
+          "grammarTopic": "Passive Voice",
+          "contextPrompt": "Every morning, the ________ is prepared carefully before class begins.",
+          "grammarQuestion": "Choose the correct Passive Voice form: 'All equipment ___ inspected by the lab assistant.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Uncountable or singular nouns take singular auxiliary 'is + V3' in Present Simple Passive."
+        },
+        {
+          "id": "spatula",
+          "word": "spatula",
+          "indonesian": "sodet",
+          "sentence": "Flip the omelet gently with a spatula.",
+          "cloze": "Flip the omelet gently with a ___.",
+          "x": 0.46,
+          "y": 0.22,
+          "w": 0.05,
+          "h": 0.1,
+          "grammarTopic": "Conditional Type 2",
+          "contextPrompt": "If we had a spare ________ right now, we would finish the task much faster.",
+          "grammarQuestion": "Complete the 2nd Conditional: 'If the team ___ earlier, they would avoid the delay.'",
+          "grammarOptions": [
+            "starts",
+            "started",
+            "would start"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Conditional Type 2 uses Past Simple (V2) in the if-clause for unreal present situations."
+        },
+        {
+          "id": "mixing_bowl",
+          "word": "mixing bowl",
+          "indonesian": "mangkuk adonan",
+          "sentence": "Whisk the eggs and flour in a large mixing bowl.",
+          "cloze": "Whisk the eggs and flour in a large ___.",
+          "x": 0.6,
+          "y": 0.6,
+          "w": 0.1,
+          "h": 0.1,
+          "grammarTopic": "Relative Clause",
+          "contextPrompt": "The ________ that sits in plain view is essential for today's demonstration.",
+          "grammarQuestion": "Choose the correct relative pronoun: 'The tool ___ we borrowed yesterday works well.'",
+          "grammarOptions": [
+            "who",
+            "which",
+            "where"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Use 'which' (or 'that') to refer to objects and things in a defining relative clause."
+        },
+        {
+          "id": "apron",
+          "word": "apron",
+          "indonesian": "celemek",
+          "sentence": "Wear an apron so flour does not stain your shirt.",
+          "cloze": "Wear an ___ so flour does not stain your shirt.",
+          "x": 0.86,
+          "y": 0.2,
+          "w": 0.09,
+          "h": 0.2,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By 5 PM today, the team will have set up the ________ for the final presentation.",
+          "grammarQuestion": "Complete the Future Perfect: 'By next Friday, we ___ all ten modules.'",
+          "grammarOptions": [
+            "will complete",
+            "will have completed",
+            "completed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks an action finished before a future deadline."
+        },
+        {
+          "id": "plate",
+          "word": "plate",
+          "indonesian": "piring",
+          "sentence": "Serve the warm meal on a clean ceramic plate.",
+          "cloze": "Serve the warm meal on a clean ceramic ___.",
+          "x": 0.72,
+          "y": 0.24,
+          "w": 0.09,
+          "h": 0.12,
+          "grammarTopic": "Modal Deduction",
+          "contextPrompt": "Someone must have left the ________ here after the morning workshop.",
+          "grammarQuestion": "Express strong past certainty: 'She ___ forgotten her notes because the desk is empty.'",
+          "grammarOptions": [
+            "must have",
+            "should",
+            "can have"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must have + V3' expresses strong logical deduction about a past event."
+        },
+        {
+          "id": "oven_mitt",
+          "word": "oven mitt",
+          "indonesian": "sarung tangan oven",
+          "sentence": "Put on an oven mitt before touching the hot tray.",
+          "cloze": "Put on an ___ before touching the hot tray.",
+          "x": 0.22,
+          "y": 0.56,
+          "w": 0.06,
+          "h": 0.1,
+          "grammarTopic": "Reported Speech",
+          "contextPrompt": "The instructor reminded everyone to check the ________ before leaving.",
+          "grammarQuestion": "Convert to Reported Speech: He said, 'I am testing it now.' -> He said he ___ it then.",
+          "grammarOptions": [
+            "is testing",
+            "was testing",
+            "tested"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "In reported speech after a past reporting verb, Present Continuous shifts back to Past Continuous."
+        }
+      ]
+    },
+    {
+      "id": "supermarket",
+      "name": "Supermarket",
+      "scene": "assets/scenes/theme_05_market",
+      "hotspots": [
+        {
+          "id": "cash_register",
+          "word": "cash register",
+          "indonesian": "mesin kasir",
+          "sentence": "The cashier scanned the groceries at the cash register.",
+          "cloze": "The cashier scanned the groceries at the ___.",
+          "x": 0.1,
+          "y": 0.44,
+          "w": 0.14,
+          "h": 0.18,
+          "grammarTopic": "Passive Modal",
+          "contextPrompt": "The ________ should be placed in a safe spot as soon as the session ends.",
+          "grammarQuestion": "Complete the Passive Modal: 'These guidelines must ___ followed by all participants.'",
+          "grammarOptions": [
+            "be",
+            "been",
+            "being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Passive modals always follow the structure: modal + be + past participle (V3)."
+        },
+        {
+          "id": "shopping_cart",
+          "word": "shopping cart",
+          "indonesian": "kereta belanja",
+          "sentence": "Push the shopping cart down the produce aisle.",
+          "cloze": "Push the ___ down the produce aisle.",
+          "x": 0.28,
+          "y": 0.6,
+          "w": 0.14,
+          "h": 0.22,
+          "grammarTopic": "Conditional Type 3",
+          "contextPrompt": "If we had checked the ________ earlier, we would not have missed the cue.",
+          "grammarQuestion": "Complete the 3rd Conditional: 'If they had arrived on time, they ___ seen the demo.'",
+          "grammarOptions": [
+            "would have",
+            "will have",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 3 uses 'would have + V3' in the main clause for unreal past results."
+        },
+        {
+          "id": "basket",
+          "word": "shopping basket",
+          "indonesian": "keranjang belanja",
+          "sentence": "Grab a shopping basket if you only need a few items.",
+          "cloze": "Grab a ___ if you only need a few items.",
+          "x": 0.16,
+          "y": 0.68,
+          "w": 0.1,
+          "h": 0.14,
+          "grammarTopic": "Subject-Verb Agreement",
+          "contextPrompt": "Neither the manual nor the ________ was damaged during the campus move.",
+          "grammarQuestion": "Choose the correct verb: 'A box of spare cables ___ sitting under the table.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "The head noun 'A box' is singular, so it takes the singular verb 'is'."
+        },
+        {
+          "id": "barcode_scanner",
+          "word": "barcode scanner",
+          "indonesian": "pemindai kode batang",
+          "sentence": "Hold the label under the barcode scanner.",
+          "cloze": "Hold the label under the ___.",
+          "x": 0.22,
+          "y": 0.48,
+          "w": 0.06,
+          "h": 0.08,
+          "grammarTopic": "Concessive Clause",
+          "contextPrompt": "Although the ________ looked simple, it played a crucial role in the experiment.",
+          "grammarQuestion": "Choose the correct connector: '___ the heavy rain, the outdoor session continued.'",
+          "grammarOptions": [
+            "Although",
+            "Despite",
+            "However"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'Despite' is followed by a noun phrase, whereas 'Although' requires a full subject + verb clause."
+        },
+        {
+          "id": "bread_loaf",
+          "word": "bread",
+          "indonesian": "roti",
+          "sentence": "Pick up a fresh loaf of whole-wheat bread.",
+          "cloze": "Pick up a fresh loaf of whole-wheat ___.",
+          "x": 0.4,
+          "y": 0.24,
+          "w": 0.1,
+          "h": 0.1,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before the session ended, the student had already checked the ________.",
+          "grammarQuestion": "Complete the Past Perfect form: 'Before the file disappeared, she ___ a backup.'",
+          "grammarOptions": [
+            "saved",
+            "had saved",
+            "has saved"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) describes an action completed before another past event."
+        },
+        {
+          "id": "milk_carton",
+          "word": "milk",
+          "indonesian": "susu",
+          "sentence": "Check the expiration date on the milk carton.",
+          "cloze": "Check the expiration date on the ___ carton.",
+          "x": 0.54,
+          "y": 0.22,
+          "w": 0.08,
+          "h": 0.14,
+          "grammarTopic": "Passive Voice",
+          "contextPrompt": "Every morning, the ________ is prepared carefully before class begins.",
+          "grammarQuestion": "Choose the correct Passive Voice form: 'All equipment ___ inspected by the lab assistant.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Uncountable or singular nouns take singular auxiliary 'is + V3' in Present Simple Passive."
+        },
+        {
+          "id": "bananas",
+          "word": "bananas",
+          "indonesian": "pisang",
+          "sentence": "Weigh the bunch of yellow bananas on the scale.",
+          "cloze": "Weigh the bunch of yellow ___ on the scale.",
+          "x": 0.66,
+          "y": 0.46,
+          "w": 0.1,
+          "h": 0.12,
+          "grammarTopic": "Conditional Type 2",
+          "contextPrompt": "If we had a spare ________ right now, we would finish the task much faster.",
+          "grammarQuestion": "Complete the 2nd Conditional: 'If the team ___ earlier, they would avoid the delay.'",
+          "grammarOptions": [
+            "starts",
+            "started",
+            "would start"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Conditional Type 2 uses Past Simple (V2) in the if-clause for unreal present situations."
+        },
+        {
+          "id": "apples",
+          "word": "apples",
+          "indonesian": "apel",
+          "sentence": "Put four red apples into a paper bag.",
+          "cloze": "Put four red ___ into a paper bag.",
+          "x": 0.78,
+          "y": 0.46,
+          "w": 0.1,
+          "h": 0.12,
+          "grammarTopic": "Relative Clause",
+          "contextPrompt": "The ________ that sits in plain view is essential for today's demonstration.",
+          "grammarQuestion": "Choose the correct relative pronoun: 'The tool ___ we borrowed yesterday works well.'",
+          "grammarOptions": [
+            "who",
+            "which",
+            "where"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Use 'which' (or 'that') to refer to objects and things in a defining relative clause."
+        },
+        {
+          "id": "scale",
+          "word": "produce scale",
+          "indonesian": "timbangan buah",
+          "sentence": "Place the fruit on the produce scale to see the weight.",
+          "cloze": "Place the fruit on the ___ to see the weight.",
+          "x": 0.66,
+          "y": 0.28,
+          "w": 0.1,
+          "h": 0.14,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By 5 PM today, the team will have set up the ________ for the final presentation.",
+          "grammarQuestion": "Complete the Future Perfect: 'By next Friday, we ___ all ten modules.'",
+          "grammarOptions": [
+            "will complete",
+            "will have completed",
+            "completed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks an action finished before a future deadline."
+        },
+        {
+          "id": "receipt",
+          "word": "receipt",
+          "indonesian": "struk belanja",
+          "sentence": "Keep your receipt in case you need an exchange.",
+          "cloze": "Keep your ___ in case you need an exchange.",
+          "x": 0.06,
+          "y": 0.58,
+          "w": 0.06,
+          "h": 0.1,
+          "grammarTopic": "Modal Deduction",
+          "contextPrompt": "Someone must have left the ________ here after the morning workshop.",
+          "grammarQuestion": "Express strong past certainty: 'She ___ forgotten her notes because the desk is empty.'",
+          "grammarOptions": [
+            "must have",
+            "should",
+            "can have"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must have + V3' expresses strong logical deduction about a past event."
+        },
+        {
+          "id": "price_tag",
+          "word": "price tag",
+          "indonesian": "label harga",
+          "sentence": "Check the price tag on the shelf before buying.",
+          "cloze": "Check the ___ on the shelf before buying.",
+          "x": 0.46,
+          "y": 0.42,
+          "w": 0.07,
+          "h": 0.07,
+          "grammarTopic": "Reported Speech",
+          "contextPrompt": "The instructor reminded everyone to check the ________ before leaving.",
+          "grammarQuestion": "Convert to Reported Speech: He said, 'I am testing it now.' -> He said he ___ it then.",
+          "grammarOptions": [
+            "is testing",
+            "was testing",
+            "tested"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "In reported speech after a past reporting verb, Present Continuous shifts back to Past Continuous."
+        },
+        {
+          "id": "freezer",
+          "word": "freezer",
+          "indonesian": "lemari pembeku",
+          "sentence": "Ice cream is stored inside the glass freezer.",
+          "cloze": "Ice cream is stored inside the glass ___.",
+          "x": 0.82,
+          "y": 0.16,
+          "w": 0.14,
+          "h": 0.28,
+          "grammarTopic": "Gerund vs Infinitive",
+          "contextPrompt": "Avoid touching the ________ while the supervisor is still calibrating it.",
+          "grammarQuestion": "Choose the correct verb form: 'They finished ___ the layout ten minutes ago.'",
+          "grammarOptions": [
+            "to adjust",
+            "adjusting",
+            "adjust"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "The verb 'finish' is always followed by a gerund (-ing form), never a to-infinitive."
+        },
+        {
+          "id": "cereal_box",
+          "word": "cereal box",
+          "indonesian": "kotak sereal",
+          "sentence": "Grab a cereal box from the top shelf.",
+          "cloze": "Grab a ___ from the top shelf.",
+          "x": 0.4,
+          "y": 0.1,
+          "w": 0.09,
+          "h": 0.12,
+          "grammarTopic": "Present Perfect",
+          "contextPrompt": "Have you noticed how the ________ has improved everyone's workflow this semester?",
+          "grammarQuestion": "Complete the Present Perfect: 'The students ___ used this setup since September.'",
+          "grammarOptions": [
+            "have",
+            "has",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Plural subject 'The students' takes 'have + V3' for an action continuing from past to present."
+        },
+        {
+          "id": "water_bottle",
+          "word": "water bottle",
+          "indonesian": "botol air",
+          "sentence": "Buy a cold water bottle after exercising.",
+          "cloze": "Buy a cold ___ after exercising.",
+          "x": 0.54,
+          "y": 0.4,
+          "w": 0.07,
+          "h": 0.14,
+          "grammarTopic": "Past Continuous",
+          "contextPrompt": "While the presenter was adjusting the ________, the projector suddenly flickered.",
+          "grammarQuestion": "Choose the interrupted past form: 'I ___ the report when the Wi-Fi dropped.'",
+          "grammarOptions": [
+            "typed",
+            "was typing",
+            "have typed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Continuous (was/were + V-ing) describes an ongoing action interrupted by a Past Simple event."
+        },
+        {
+          "id": "paper_bag",
+          "word": "paper bag",
+          "indonesian": "kantong kertas",
+          "sentence": "Carry your groceries home in a reusable paper bag.",
+          "cloze": "Carry your groceries home in a reusable ___.",
+          "x": 0.16,
+          "y": 0.3,
+          "w": 0.09,
+          "h": 0.12,
+          "grammarTopic": "Modals of Obligation",
+          "contextPrompt": "You ought to inspect the ________ carefully before submitting the checklist.",
+          "grammarQuestion": "Choose the accurate modal: 'Candidates ___ bring their student ID to the exam room.'",
+          "grammarOptions": [
+            "must",
+            "might have",
+            "used to"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must' expresses a strict institutional rule or obligation."
+        }
+      ]
+    },
+    {
+      "id": "cockpit",
+      "name": "Car Cockpit",
+      "scene": "assets/scenes/theme_06_car",
+      "hotspots": [
+        {
+          "id": "steering_wheel",
+          "word": "steering wheel",
+          "indonesian": "setir mobil",
+          "sentence": "Keep both hands on the steering wheel while turning.",
+          "cloze": "Keep both hands on the ___ while turning.",
+          "x": 0.16,
+          "y": 0.42,
+          "w": 0.22,
+          "h": 0.34,
+          "grammarTopic": "Gerund vs Infinitive",
+          "contextPrompt": "Avoid touching the ________ while the supervisor is still calibrating it.",
+          "grammarQuestion": "Choose the correct verb form: 'They finished ___ the layout ten minutes ago.'",
+          "grammarOptions": [
+            "to adjust",
+            "adjusting",
+            "adjust"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "The verb 'finish' is always followed by a gerund (-ing form), never a to-infinitive."
+        },
+        {
+          "id": "speedometer",
+          "word": "speedometer",
+          "indonesian": "pengukur kecepatan",
+          "sentence": "Glance at the speedometer to stay under the speed limit.",
+          "cloze": "Glance at the ___ to stay under the speed limit.",
+          "x": 0.2,
+          "y": 0.28,
+          "w": 0.14,
+          "h": 0.13,
+          "grammarTopic": "Present Perfect",
+          "contextPrompt": "Have you noticed how the ________ has improved everyone's workflow this semester?",
+          "grammarQuestion": "Complete the Present Perfect: 'The students ___ used this setup since September.'",
+          "grammarOptions": [
+            "have",
+            "has",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Plural subject 'The students' takes 'have + V3' for an action continuing from past to present."
+        },
+        {
+          "id": "rearview_mirror",
+          "word": "rearview mirror",
+          "indonesian": "kaca spion dalam",
+          "sentence": "Adjust the rearview mirror before reversing.",
+          "cloze": "Adjust the ___ before reversing.",
+          "x": 0.43,
+          "y": 0.08,
+          "w": 0.14,
+          "h": 0.09,
+          "grammarTopic": "Past Continuous",
+          "contextPrompt": "While the presenter was adjusting the ________, the projector suddenly flickered.",
+          "grammarQuestion": "Choose the interrupted past form: 'I ___ the report when the Wi-Fi dropped.'",
+          "grammarOptions": [
+            "typed",
+            "was typing",
+            "have typed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Continuous (was/were + V-ing) describes an ongoing action interrupted by a Past Simple event."
+        },
+        {
+          "id": "side_mirror",
+          "word": "side mirror",
+          "indonesian": "kaca spion samping",
+          "sentence": "Check your side mirror before changing lanes.",
+          "cloze": "Check your ___ before changing lanes.",
+          "x": 0.04,
+          "y": 0.26,
+          "w": 0.1,
+          "h": 0.14,
+          "grammarTopic": "Modals of Obligation",
+          "contextPrompt": "You ought to inspect the ________ carefully before submitting the checklist.",
+          "grammarQuestion": "Choose the accurate modal: 'Candidates ___ bring their student ID to the exam room.'",
+          "grammarOptions": [
+            "must",
+            "might have",
+            "used to"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must' expresses a strict institutional rule or obligation."
+        },
+        {
+          "id": "windshield",
+          "word": "windshield",
+          "indonesian": "kaca depan",
+          "sentence": "Clear the raindrops from the front windshield.",
+          "cloze": "Clear the raindrops from the front ___.",
+          "x": 0.28,
+          "y": 0.1,
+          "w": 0.44,
+          "h": 0.18,
+          "grammarTopic": "Passive Modal",
+          "contextPrompt": "The ________ should be placed in a safe spot as soon as the session ends.",
+          "grammarQuestion": "Complete the Passive Modal: 'These guidelines must ___ followed by all participants.'",
+          "grammarOptions": [
+            "be",
+            "been",
+            "being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Passive modals always follow the structure: modal + be + past participle (V3)."
+        },
+        {
+          "id": "gear_shift",
+          "word": "gear shift",
+          "indonesian": "tuas persneling",
+          "sentence": "Move the gear shift to Drive before pressing the gas.",
+          "cloze": "Move the ___ to Drive before pressing the gas.",
+          "x": 0.46,
+          "y": 0.66,
+          "w": 0.09,
+          "h": 0.22,
+          "grammarTopic": "Conditional Type 3",
+          "contextPrompt": "If we had checked the ________ earlier, we would not have missed the cue.",
+          "grammarQuestion": "Complete the 3rd Conditional: 'If they had arrived on time, they ___ seen the demo.'",
+          "grammarOptions": [
+            "would have",
+            "will have",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 3 uses 'would have + V3' in the main clause for unreal past results."
+        },
+        {
+          "id": "handbrake",
+          "word": "handbrake",
+          "indonesian": "rem tangan",
+          "sentence": "Pull up the handbrake after parking on a hill.",
+          "cloze": "Pull up the ___ after parking on a hill.",
+          "x": 0.56,
+          "y": 0.72,
+          "w": 0.08,
+          "h": 0.18,
+          "grammarTopic": "Subject-Verb Agreement",
+          "contextPrompt": "Neither the manual nor the ________ was damaged during the campus move.",
+          "grammarQuestion": "Choose the correct verb: 'A box of spare cables ___ sitting under the table.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "The head noun 'A box' is singular, so it takes the singular verb 'is'."
+        },
+        {
+          "id": "seatbelt",
+          "word": "seatbelt",
+          "indonesian": "sabuk pengaman",
+          "sentence": "Always fasten your seatbelt before starting the engine.",
+          "cloze": "Always fasten your ___ before starting the engine.",
+          "x": 0.06,
+          "y": 0.56,
+          "w": 0.09,
+          "h": 0.26,
+          "grammarTopic": "Concessive Clause",
+          "contextPrompt": "Although the ________ looked simple, it played a crucial role in the experiment.",
+          "grammarQuestion": "Choose the correct connector: '___ the heavy rain, the outdoor session continued.'",
+          "grammarOptions": [
+            "Although",
+            "Despite",
+            "However"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'Despite' is followed by a noun phrase, whereas 'Although' requires a full subject + verb clause."
+        },
+        {
+          "id": "horn",
+          "word": "horn",
+          "indonesian": "klakson",
+          "sentence": "Press the horn gently to warn a distracted driver.",
+          "cloze": "Press the ___ gently to warn a distracted driver.",
+          "x": 0.24,
+          "y": 0.54,
+          "w": 0.06,
+          "h": 0.08,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before the session ended, the student had already checked the ________.",
+          "grammarQuestion": "Complete the Past Perfect form: 'Before the file disappeared, she ___ a backup.'",
+          "grammarOptions": [
+            "saved",
+            "had saved",
+            "has saved"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) describes an action completed before another past event."
+        },
+        {
+          "id": "air_vent",
+          "word": "air vent",
+          "indonesian": "ventilasi AC",
+          "sentence": "Aim the cool air vent toward the passengers.",
+          "cloze": "Aim the cool ___ toward the passengers.",
+          "x": 0.62,
+          "y": 0.36,
+          "w": 0.11,
+          "h": 0.09,
+          "grammarTopic": "Passive Voice",
+          "contextPrompt": "Every morning, the ________ is prepared carefully before class begins.",
+          "grammarQuestion": "Choose the correct Passive Voice form: 'All equipment ___ inspected by the lab assistant.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Uncountable or singular nouns take singular auxiliary 'is + V3' in Present Simple Passive."
+        },
+        {
+          "id": "gps_screen",
+          "word": "GPS screen",
+          "indonesian": "layar navigasi",
+          "sentence": "Follow the turn-by-turn route on the GPS screen.",
+          "cloze": "Follow the turn-by-turn route on the ___.",
+          "x": 0.44,
+          "y": 0.36,
+          "w": 0.16,
+          "h": 0.18,
+          "grammarTopic": "Conditional Type 2",
+          "contextPrompt": "If we had a spare ________ right now, we would finish the task much faster.",
+          "grammarQuestion": "Complete the 2nd Conditional: 'If the team ___ earlier, they would avoid the delay.'",
+          "grammarOptions": [
+            "starts",
+            "started",
+            "would start"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Conditional Type 2 uses Past Simple (V2) in the if-clause for unreal present situations."
+        },
+        {
+          "id": "glove_box",
+          "word": "glove box",
+          "indonesian": "laci dasbor",
+          "sentence": "The vehicle registration is kept in the glove box.",
+          "cloze": "The vehicle registration is kept in the ___.",
+          "x": 0.72,
+          "y": 0.54,
+          "w": 0.2,
+          "h": 0.18,
+          "grammarTopic": "Relative Clause",
+          "contextPrompt": "The ________ that sits in plain view is essential for today's demonstration.",
+          "grammarQuestion": "Choose the correct relative pronoun: 'The tool ___ we borrowed yesterday works well.'",
+          "grammarOptions": [
+            "who",
+            "which",
+            "where"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Use 'which' (or 'that') to refer to objects and things in a defining relative clause."
+        },
+        {
+          "id": "cup_holder",
+          "word": "cup holder",
+          "indonesian": "tempat gelas",
+          "sentence": "Place your travel mug inside the center cup holder.",
+          "cloze": "Place your travel mug inside the center ___.",
+          "x": 0.46,
+          "y": 0.88,
+          "w": 0.1,
+          "h": 0.09,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By 5 PM today, the team will have set up the ________ for the final presentation.",
+          "grammarQuestion": "Complete the Future Perfect: 'By next Friday, we ___ all ten modules.'",
+          "grammarOptions": [
+            "will complete",
+            "will have completed",
+            "completed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks an action finished before a future deadline."
+        },
+        {
+          "id": "brake_pedal",
+          "word": "brake pedal",
+          "indonesian": "pedal rem",
+          "sentence": "Step smoothly on the brake pedal at the red light.",
+          "cloze": "Step smoothly on the ___ at the red light.",
+          "x": 0.22,
+          "y": 0.84,
+          "w": 0.09,
+          "h": 0.12,
+          "grammarTopic": "Modal Deduction",
+          "contextPrompt": "Someone must have left the ________ here after the morning workshop.",
+          "grammarQuestion": "Express strong past certainty: 'She ___ forgotten her notes because the desk is empty.'",
+          "grammarOptions": [
+            "must have",
+            "should",
+            "can have"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must have + V3' expresses strong logical deduction about a past event."
+        },
+        {
+          "id": "wiper_stalk",
+          "word": "wiper switch",
+          "indonesian": "tuas wiper",
+          "sentence": "Flip the wiper switch up when it starts raining.",
+          "cloze": "Flip the ___ up when it starts raining.",
+          "x": 0.34,
+          "y": 0.48,
+          "w": 0.07,
+          "h": 0.07,
+          "grammarTopic": "Reported Speech",
+          "contextPrompt": "The instructor reminded everyone to check the ________ before leaving.",
+          "grammarQuestion": "Convert to Reported Speech: He said, 'I am testing it now.' -> He said he ___ it then.",
+          "grammarOptions": [
+            "is testing",
+            "was testing",
+            "tested"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "In reported speech after a past reporting verb, Present Continuous shifts back to Past Continuous."
+        }
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis Court",
+      "scene": "assets/scenes/theme_07_tennis",
+      "hotspots": [
+        {
+          "id": "racket",
+          "word": "tennis racket",
+          "indonesian": "raket tenis",
+          "sentence": "Grip the tennis racket firmly for a clean forehand.",
+          "cloze": "Grip the ___ firmly for a clean forehand.",
+          "x": 0.2,
+          "y": 0.56,
+          "w": 0.12,
+          "h": 0.22,
+          "grammarTopic": "Reported Speech",
+          "contextPrompt": "The instructor reminded everyone to check the ________ before leaving.",
+          "grammarQuestion": "Convert to Reported Speech: He said, 'I am testing it now.' -> He said he ___ it then.",
+          "grammarOptions": [
+            "is testing",
+            "was testing",
+            "tested"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "In reported speech after a past reporting verb, Present Continuous shifts back to Past Continuous."
+        },
+        {
+          "id": "tennis_ball",
+          "word": "tennis ball",
+          "indonesian": "bola tenis",
+          "sentence": "Keep your eyes on the yellow tennis ball.",
+          "cloze": "Keep your eyes on the yellow ___.",
+          "x": 0.48,
+          "y": 0.46,
+          "w": 0.06,
+          "h": 0.08,
+          "grammarTopic": "Gerund vs Infinitive",
+          "contextPrompt": "Avoid touching the ________ while the supervisor is still calibrating it.",
+          "grammarQuestion": "Choose the correct verb form: 'They finished ___ the layout ten minutes ago.'",
+          "grammarOptions": [
+            "to adjust",
+            "adjusting",
+            "adjust"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "The verb 'finish' is always followed by a gerund (-ing form), never a to-infinitive."
+        },
+        {
+          "id": "net",
+          "word": "net",
+          "indonesian": "jaring net",
+          "sentence": "Hit the ball high enough to clear the center net.",
+          "cloze": "Hit the ball high enough to clear the center ___.",
+          "x": 0.18,
+          "y": 0.4,
+          "w": 0.64,
+          "h": 0.1,
+          "grammarTopic": "Present Perfect",
+          "contextPrompt": "Have you noticed how the ________ has improved everyone's workflow this semester?",
+          "grammarQuestion": "Complete the Present Perfect: 'The students ___ used this setup since September.'",
+          "grammarOptions": [
+            "have",
+            "has",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Plural subject 'The students' takes 'have + V3' for an action continuing from past to present."
+        },
+        {
+          "id": "baseline",
+          "word": "baseline",
+          "indonesian": "garis belakang",
+          "sentence": "Stand behind the baseline when serving.",
+          "cloze": "Stand behind the ___ when serving.",
+          "x": 0.16,
+          "y": 0.84,
+          "w": 0.68,
+          "h": 0.08,
+          "grammarTopic": "Past Continuous",
+          "contextPrompt": "While the presenter was adjusting the ________, the projector suddenly flickered.",
+          "grammarQuestion": "Choose the interrupted past form: 'I ___ the report when the Wi-Fi dropped.'",
+          "grammarOptions": [
+            "typed",
+            "was typing",
+            "have typed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Continuous (was/were + V-ing) describes an ongoing action interrupted by a Past Simple event."
+        },
+        {
+          "id": "sideline",
+          "word": "sideline",
+          "indonesian": "garis samping",
+          "sentence": "The ball landed just inside the white sideline.",
+          "cloze": "The ball landed just inside the white ___.",
+          "x": 0.8,
+          "y": 0.38,
+          "w": 0.08,
+          "h": 0.44,
+          "grammarTopic": "Modals of Obligation",
+          "contextPrompt": "You ought to inspect the ________ carefully before submitting the checklist.",
+          "grammarQuestion": "Choose the accurate modal: 'Candidates ___ bring their student ID to the exam room.'",
+          "grammarOptions": [
+            "must",
+            "might have",
+            "used to"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must' expresses a strict institutional rule or obligation."
+        },
+        {
+          "id": "umpire_chair",
+          "word": "umpire chair",
+          "indonesian": "kursi wasit",
+          "sentence": "The referee watched the match from the high umpire chair.",
+          "cloze": "The referee watched the match from the high ___.",
+          "x": 0.06,
+          "y": 0.28,
+          "w": 0.11,
+          "h": 0.3,
+          "grammarTopic": "Passive Modal",
+          "contextPrompt": "The ________ should be placed in a safe spot as soon as the session ends.",
+          "grammarQuestion": "Complete the Passive Modal: 'These guidelines must ___ followed by all participants.'",
+          "grammarOptions": [
+            "be",
+            "been",
+            "being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Passive modals always follow the structure: modal + be + past participle (V3)."
+        },
+        {
+          "id": "scoreboard",
+          "word": "scoreboard",
+          "indonesian": "papan skor",
+          "sentence": "Check the digital scoreboard for the current set count.",
+          "cloze": "Check the digital ___ for the current set count.",
+          "x": 0.38,
+          "y": 0.08,
+          "w": 0.24,
+          "h": 0.14,
+          "grammarTopic": "Conditional Type 3",
+          "contextPrompt": "If we had checked the ________ earlier, we would not have missed the cue.",
+          "grammarQuestion": "Complete the 3rd Conditional: 'If they had arrived on time, they ___ seen the demo.'",
+          "grammarOptions": [
+            "would have",
+            "will have",
+            "had"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Conditional Type 3 uses 'would have + V3' in the main clause for unreal past results."
+        },
+        {
+          "id": "bench",
+          "word": "player bench",
+          "indonesian": "bangku pemain",
+          "sentence": "Rest on the player bench during the changeover.",
+          "cloze": "Rest on the ___ during the changeover.",
+          "x": 0.84,
+          "y": 0.56,
+          "w": 0.12,
+          "h": 0.18,
+          "grammarTopic": "Subject-Verb Agreement",
+          "contextPrompt": "Neither the manual nor the ________ was damaged during the campus move.",
+          "grammarQuestion": "Choose the correct verb: 'A box of spare cables ___ sitting under the table.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "The head noun 'A box' is singular, so it takes the singular verb 'is'."
+        },
+        {
+          "id": "ball_hopper",
+          "word": "ball basket",
+          "indonesian": "keranjang bola",
+          "sentence": "Collect all practice balls into the wire ball basket.",
+          "cloze": "Collect all practice balls into the wire ___.",
+          "x": 0.68,
+          "y": 0.64,
+          "w": 0.1,
+          "h": 0.18,
+          "grammarTopic": "Concessive Clause",
+          "contextPrompt": "Although the ________ looked simple, it played a crucial role in the experiment.",
+          "grammarQuestion": "Choose the correct connector: '___ the heavy rain, the outdoor session continued.'",
+          "grammarOptions": [
+            "Although",
+            "Despite",
+            "However"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "'Despite' is followed by a noun phrase, whereas 'Although' requires a full subject + verb clause."
+        },
+        {
+          "id": "water_jug",
+          "word": "water bottle",
+          "indonesian": "botol minum",
+          "sentence": "Stay hydrated with your water bottle between sets.",
+          "cloze": "Stay hydrated with your ___ between sets.",
+          "x": 0.86,
+          "y": 0.44,
+          "w": 0.06,
+          "h": 0.1,
+          "grammarTopic": "Past Perfect",
+          "contextPrompt": "Before the session ended, the student had already checked the ________.",
+          "grammarQuestion": "Complete the Past Perfect form: 'Before the file disappeared, she ___ a backup.'",
+          "grammarOptions": [
+            "saved",
+            "had saved",
+            "has saved"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Past Perfect (had + V3) describes an action completed before another past event."
+        },
+        {
+          "id": "towel",
+          "word": "towel",
+          "indonesian": "handuk",
+          "sentence": "Wipe the sweat off your hands with a dry towel.",
+          "cloze": "Wipe the sweat off your hands with a dry ___.",
+          "x": 0.8,
+          "y": 0.68,
+          "w": 0.08,
+          "h": 0.1,
+          "grammarTopic": "Passive Voice",
+          "contextPrompt": "Every morning, the ________ is prepared carefully before class begins.",
+          "grammarQuestion": "Choose the correct Passive Voice form: 'All equipment ___ inspected by the lab assistant.'",
+          "grammarOptions": [
+            "is",
+            "are",
+            "were being"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "Uncountable or singular nouns take singular auxiliary 'is + V3' in Present Simple Passive."
+        },
+        {
+          "id": "wristband",
+          "word": "wristband",
+          "indonesian": "gelang tangan olahraga",
+          "sentence": "Athletes wear a cotton wristband for comfort.",
+          "cloze": "Athletes wear a cotton ___ for comfort.",
+          "x": 0.34,
+          "y": 0.66,
+          "w": 0.06,
+          "h": 0.07,
+          "grammarTopic": "Conditional Type 2",
+          "contextPrompt": "If we had a spare ________ right now, we would finish the task much faster.",
+          "grammarQuestion": "Complete the 2nd Conditional: 'If the team ___ earlier, they would avoid the delay.'",
+          "grammarOptions": [
+            "starts",
+            "started",
+            "would start"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Conditional Type 2 uses Past Simple (V2) in the if-clause for unreal present situations."
+        },
+        {
+          "id": "visor",
+          "word": "sun visor",
+          "indonesian": "topi pelindung matahari",
+          "sentence": "Wear a sun visor to shield your eyes outdoors.",
+          "cloze": "Wear a ___ to shield your eyes outdoors.",
+          "x": 0.12,
+          "y": 0.68,
+          "w": 0.08,
+          "h": 0.09,
+          "grammarTopic": "Relative Clause",
+          "contextPrompt": "The ________ that sits in plain view is essential for today's demonstration.",
+          "grammarQuestion": "Choose the correct relative pronoun: 'The tool ___ we borrowed yesterday works well.'",
+          "grammarOptions": [
+            "who",
+            "which",
+            "where"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Use 'which' (or 'that') to refer to objects and things in a defining relative clause."
+        },
+        {
+          "id": "floodlight",
+          "word": "stadium light",
+          "indonesian": "lampu stadion",
+          "sentence": "The bright stadium light illuminates evening matches.",
+          "cloze": "The bright ___ illuminates evening matches.",
+          "x": 0.78,
+          "y": 0.06,
+          "w": 0.12,
+          "h": 0.18,
+          "grammarTopic": "Future Perfect",
+          "contextPrompt": "By 5 PM today, the team will have set up the ________ for the final presentation.",
+          "grammarQuestion": "Complete the Future Perfect: 'By next Friday, we ___ all ten modules.'",
+          "grammarOptions": [
+            "will complete",
+            "will have completed",
+            "completed"
+          ],
+          "grammarAnswerIndex": 1,
+          "grammarExplanation": "Future Perfect (will have + V3) marks an action finished before a future deadline."
+        },
+        {
+          "id": "service_box",
+          "word": "service box",
+          "indonesian": "kotak servis",
+          "sentence": "Aim your first serve diagonally into the service box.",
+          "cloze": "Aim your first serve diagonally into the ___.",
+          "x": 0.34,
+          "y": 0.52,
+          "w": 0.18,
+          "h": 0.14,
+          "grammarTopic": "Modal Deduction",
+          "contextPrompt": "Someone must have left the ________ here after the morning workshop.",
+          "grammarQuestion": "Express strong past certainty: 'She ___ forgotten her notes because the desk is empty.'",
+          "grammarOptions": [
+            "must have",
+            "should",
+            "can have"
+          ],
+          "grammarAnswerIndex": 0,
+          "grammarExplanation": "'Must have + V3' expresses strong logical deduction about a past event."
+        }
+      ]
+    }
+  ]
+}

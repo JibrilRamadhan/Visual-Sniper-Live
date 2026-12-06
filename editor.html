@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotspot Editor — Visual Sniper Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <div class="editor-shell">
+    <header class="editor-topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <strong style="font-family:'Fredoka',sans-serif;font-size:18px;">HOTSPOT EDITOR</strong>
+        <select id="ed-theme-sel" style="background:var(--well-bg);border:2px solid var(--ink);border-radius:8px;padding:5px 8px;font-weight:700;"></select>
+        <button type="button" class="btn btn-gold" id="ed-tool-box" style="min-height:34px;padding:4px 10px;font-size:12px;">Box Mode</button>
+        <button type="button" class="btn btn-ghost" id="ed-tool-poly" style="min-height:34px;padding:4px 10px;font-size:12px;">Polygon (Lengkung)</button>
+        <label class="btn btn-ghost" style="min-height:34px;padding:4px 10px;font-size:12px;">
+          Upload Image
+          <input type="file" id="ed-file-img" accept="image/*" hidden>
+        </label>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="ed-save-status" style="font-size:11px;font-weight:800;color:var(--green);"></span>
+        <label class="btn btn-ghost" style="min-height:34px;padding:4px 10px;font-size:12px;">
+          Import JSON
+          <input type="file" id="ed-file-json" accept="application/json" hidden>
+        </label>
+        <button type="button" class="btn btn-blue" id="ed-copy-json" style="min-height:34px;padding:4px 10px;font-size:12px;">Copy JSON</button>
+        <button type="button" class="btn btn-green" id="ed-save-file" style="min-height:34px;padding:4px 10px;font-size:12px;">Save themes.json</button>
+        <a href="index.html" class="btn btn-ghost" style="min-height:34px;padding:4px 10px;font-size:12px;">Home</a>
+      </div>
+    </header>
+
+    <main class="editor-stage">
+      <div class="stage-16x9 editor-stage-box" id="editor-stage-box">
+        <img class="scene-img" id="editor-scene-img" alt="Editor Scene" style="display:none;">
+        <canvas class="stage-canvas" id="editor-canvas"></canvas>
+      </div>
+    </main>
+
+    <aside class="editor-sidebar">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);" id="ed-hint">Klik kotak untuk geser, tarik sudutnya untuk ubah ukuran, tarik titik biru atas untuk rotate, atau drag area kosong untuk buat kotak baru.</div>
+      <div id="poly-actions" style="display:none;gap:6px;">
+        <button type="button" class="btn btn-green" id="ed-poly-finish" style="flex:1;min-height:34px;padding:4px 10px;font-size:12px;">Selesai (Enter)</button>
+        <button type="button" class="btn btn-ghost" id="ed-poly-cancel" style="min-height:34px;padding:4px 10px;font-size:12px;">Batal (Esc)</button>
+      </div>
+      <div class="hs-form" id="hs-form" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="hs-form-title" style="font-family:'Fredoka',sans-serif;font-size:15px;">Hotspot #1</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-blue" id="ed-speak" style="min-height:30px;padding:2px 8px;font-size:12px;"><svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Test</button>
+            <button type="button" class="btn btn-red" id="ed-delete" style="min-height:30px;padding:2px 8px;font-size:12px;">Delete</button>
+          </div>
+        </div>
+        <input id="f-id" placeholder="id (snake_case)">
+        <input id="f-word" placeholder="English word">
+        <input id="f-id-meaning" placeholder="Indonesian meaning">
+        <textarea id="f-sentence" rows="2" placeholder="Completed sentence"></textarea>
+        <input id="f-gtopic" placeholder="Grammar Topic (e.g. Past Perfect)">
+        <textarea id="f-ctx" rows="2" placeholder="Context Prompt (use ________ for blank)"></textarea>
+        <textarea id="f-gq" rows="2" placeholder="Grammar Question"></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
+          <input id="f-opt0" placeholder="Opt A">
+          <input id="f-opt1" placeholder="Opt B">
+          <input id="f-opt2" placeholder="Opt C">
+        </div>
+        <select id="f-gans">
+          <option value="0">Answer: A</option>
+          <option value="1">Answer: B</option>
+          <option value="2">Answer: C</option>
+        </select>
+        <textarea id="f-gexp" rows="2" placeholder="Grammar Explanation"></textarea>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;">
+          <div><label style="font-size:10px;font-weight:800;color:var(--muted);">X</label><input id="f-x" type="number" step="0.005" min="0" max="1"></div>
+          <div><label style="font-size:10px;font-weight:800;color:var(--muted);">Y</label><input id="f-y" type="number" step="0.005" min="0" max="1"></div>
+          <div><label style="font-size:10px;font-weight:800;color:var(--muted);">W</label><input id="f-w" type="number" step="0.005" min="0.01" max="1"></div>
+          <div><label style="font-size:10px;font-weight:800;color:var(--muted);">H</label><input id="f-h" type="number" step="0.005" min="0.01" max="1"></div>
+          <div><label style="font-size:10px;font-weight:800;color:var(--muted);">Rot°</label><input id="f-rot" type="number" step="1" min="-180" max="180"></div>
+        </div>
+      </div>
+      <h3 style="margin:4px 0 0;font-size:14px;">Hotspots (<span id="ed-count">0</span>)</h3>
+      <div class="hotspot-list" id="hotspot-list"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>
