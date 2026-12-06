@@ -25,6 +25,8 @@ class HostGame {
 
     this.roundQueue = [];
     this.roundIndex = 0;
+    this.botTimers = [];
+    this.revealFlushTimer = null;
     this.currentTarget = null;
     this.timeLeft = 18;
     this.lastWholeSec = 18;
@@ -153,20 +155,32 @@ class HostGame {
     this.network.on('join_request', (p) => {
       this.registerPlayer(p);
       this.renderRoster();
+      const player = this.players.get(p.playerId);
       this.network.send('player_assigned', {
         playerId: p.playerId,
-        team: this.players.get(p.playerId).team,
+        team: player.team,
         phase: this.phase
       });
+      if (this.phase === 'round' && this.currentTarget && !this.submissions.has(p.playerId)) {
+        this.network.send('round_start', this.buildRoundPayload(Math.max(1, Math.ceil(this.timeLeft)), p.playerId));
+      }
     });
 
     this.network.on('shot', (shot) => {
-      if (this.phase !== 'round') return;
+      if (this.phase !== 'round' && this.phase !== 'flushing') return;
       if (this.submissions.has(shot.playerId)) return;
       this.submissions.set(shot.playerId, shot);
       this.updateLockedCounter();
       if (this.submissions.size >= this.players.size && this.players.size > 0) {
-        this.triggerReveal();
+        if (this.phase === 'flushing') {
+          if (this.revealFlushTimer) {
+            clearTimeout(this.revealFlushTimer);
+            this.revealFlushTimer = null;
+          }
+          this.finalizeReveal();
+        } else {
+          this.triggerReveal();
+        }
       }
     });
 
@@ -403,6 +417,7 @@ class HostGame {
     }
 
     const pool = [...this.selectedTheme.hotspots].sort(() => Math.random() - 0.5);
+    if (!pool.length) return;
     this.roundQueue = [];
     for (let i = 0; i < this.totalRounds; i++) {
       this.roundQueue.push(pool[i % pool.length]);
@@ -413,6 +428,13 @@ class HostGame {
     this.redScore = 0;
     this.blueScore = 0;
     this.grammarStats.clear();
+    this.players.forEach((p) => {
+      p.score = 0;
+      p.visualHits = 0;
+      p.grammarCrits = 0;
+      p.grammarCorrect = 0;
+      p.attempts = 0;
+    });
 
     document.getElementById('mode-pill').textContent = this.difficultyMode === 'university' ? 'UNI' : 'CLS';
     document.getElementById('lobby-topbar').style.display = 'none';
@@ -424,7 +446,44 @@ class HostGame {
     this.startRound();
   }
 
+  clearBotTimers() {
+    this.botTimers.forEach((id) => clearTimeout(id));
+    this.botTimers = [];
+  }
+
+  buildRoundPayload(durationOverride = null, targetPlayerId = null) {
+    let playerPrompt = this.currentTarget.word;
+    if (this.difficultyMode === 'university') {
+      playerPrompt = this.promptMode === 'listening'
+        ? 'Listen to the projector & tap the object!'
+        : (this.currentTarget.contextPrompt || 'Locate the ________ in the scene.');
+    } else if (this.promptMode === 'listening') {
+      playerPrompt = 'Listen to the projector!';
+    }
+    const fallbackItem = this.selectedTheme.hotspots.find((h) => Array.isArray(h.grammarOptions) && h.grammarOptions.length >= 3) || {};
+    return {
+      targetPlayerId,
+      roundIndex: this.roundIndex,
+      difficultyMode: this.difficultyMode,
+      themeId: this.selectedTheme.id,
+      scene: this.selectedTheme.scene,
+      prompt: playerPrompt,
+      word: this.promptMode === 'listening' ? '' : this.currentTarget.word,
+      grammarTopic: this.currentTarget.grammarTopic || fallbackItem.grammarTopic || 'Grammar',
+      grammarQuestion: this.currentTarget.grammarQuestion || fallbackItem.grammarQuestion || '',
+      grammarOptions: (Array.isArray(this.currentTarget.grammarOptions) && this.currentTarget.grammarOptions.length >= 3)
+        ? this.currentTarget.grammarOptions
+        : (fallbackItem.grammarOptions || []),
+      duration: durationOverride ?? this.roundTimerSec
+    };
+  }
+
   startRound() {
+    this.clearBotTimers();
+    if (this.revealFlushTimer) {
+      clearTimeout(this.revealFlushTimer);
+      this.revealFlushTimer = null;
+    }
     this.phase = 'round';
     this.currentTarget = this.roundQueue[this.roundIndex];
     this.timeLeft = this.roundTimerSec;
@@ -440,28 +499,23 @@ class HostGame {
 
     const topicBadge = document.getElementById('grammar-topic-badge');
     const promptEl = document.getElementById('prompt-word');
-    let playerPrompt = this.currentTarget.word;
 
     if (this.difficultyMode === 'university') {
       topicBadge.style.display = 'inline-block';
       topicBadge.textContent = (this.currentTarget.grammarTopic || 'GRAMMAR').toUpperCase();
       if (this.promptMode === 'listening') {
         promptEl.textContent = 'Listen carefully to the context sentence...';
-        playerPrompt = 'Listen to the projector & tap the object!';
       } else {
         const ctx = this.currentTarget.contextPrompt || `Locate the ________ in the scene.`;
         promptEl.innerHTML = ctx.replace(/_{2,}/g, '<span class="blank-hl">________</span>');
-        playerPrompt = ctx;
       }
     } else {
       topicBadge.style.display = 'inline-block';
       topicBadge.textContent = 'VOCAB';
       if (this.promptMode === 'listening') {
         promptEl.textContent = 'Listen carefully (Audio Only)';
-        playerPrompt = 'Listen to the projector!';
       } else {
         promptEl.textContent = this.currentTarget.word.toUpperCase();
-        playerPrompt = this.currentTarget.word;
       }
     }
 
@@ -475,34 +529,24 @@ class HostGame {
       badge.classList.add('bobbing');
     }
 
-    setTimeout(() => this.speakCurrentPrompt(), 220);
+    const roundIdx = this.roundIndex;
+    setTimeout(() => {
+      if (this.phase === 'round' && this.roundIndex === roundIdx) this.speakCurrentPrompt();
+    }, 220);
 
-    const fallbackItem = this.selectedTheme.hotspots.find((h) => Array.isArray(h.grammarOptions) && h.grammarOptions.length >= 3) || {};
-    this.network.send('round_start', {
-      roundIndex: this.roundIndex,
-      difficultyMode: this.difficultyMode,
-      themeId: this.selectedTheme.id,
-      scene: this.selectedTheme.scene,
-      prompt: playerPrompt,
-      word: this.promptMode === 'listening' ? '' : this.currentTarget.word,
-      grammarTopic: this.currentTarget.grammarTopic || fallbackItem.grammarTopic || 'Grammar',
-      grammarQuestion: this.currentTarget.grammarQuestion || fallbackItem.grammarQuestion || '',
-      grammarOptions: (Array.isArray(this.currentTarget.grammarOptions) && this.currentTarget.grammarOptions.length >= 3)
-        ? this.currentTarget.grammarOptions
-        : (fallbackItem.grammarOptions || []),
-      duration: this.roundTimerSec
-    });
+    this.network.send('round_start', this.buildRoundPayload());
 
     this.scheduleBotShots();
   }
 
   scheduleBotShots() {
     const t = this.currentTarget;
+    const roundIdx = this.roundIndex;
     this.players.forEach((p) => {
       if (!p.isBot) return;
       const delay = 1400 + Math.random() * Math.min(5200, this.roundTimerSec * 450);
-      setTimeout(() => {
-        if (this.phase !== 'round' || this.submissions.has(p.playerId)) return;
+      const timerId = setTimeout(() => {
+        if (this.phase !== 'round' || roundIdx !== this.roundIndex || this.submissions.has(p.playerId)) return;
         const accurate = Math.random() < 0.70;
         const x = accurate ? t.x + Math.random() * t.w : Math.random() * 0.9 + 0.05;
         const y = accurate ? t.y + Math.random() * t.h : Math.random() * 0.8 + 0.1;
@@ -532,6 +576,7 @@ class HostGame {
           this.triggerReveal();
         }
       }, delay);
+      this.botTimers.push(timerId);
     });
   }
 
@@ -541,10 +586,25 @@ class HostGame {
 
   triggerReveal() {
     if (this.phase !== 'round') return;
-    this.phase = 'reveal';
+    this.clearBotTimers();
 
-    // Notify phones to flush any pending Step 1 visual tap immediately
+    // Notify phones to flush any pending Step 1 visual tap and give a short grace window if any player hasn't submitted yet
     this.network.send('round_timeout_flush', {});
+    const hasPendingPlayers = this.players.size > 0 && this.submissions.size < this.players.size;
+    if (hasPendingPlayers) {
+      this.phase = 'flushing';
+      this.revealFlushTimer = setTimeout(() => {
+        this.revealFlushTimer = null;
+        this.finalizeReveal();
+      }, 350);
+    } else {
+      this.finalizeReveal();
+    }
+  }
+
+  finalizeReveal() {
+    if (this.phase !== 'round' && this.phase !== 'flushing') return;
+    this.phase = 'reveal';
 
     const hs = this.currentTarget;
     const topic = hs.grammarTopic || 'Vocabulary';
@@ -663,6 +723,13 @@ class HostGame {
   }
 
   advanceRound() {
+    if (this.projectiles.length > 0 && this.battleMode === 'boss') {
+      this.projectiles.forEach((pr) => {
+        this.bossHp = Math.max(0, this.bossHp - pr.dmg);
+      });
+      this.projectiles = [];
+      this.renderBattleBar();
+    }
     this.roundIndex++;
     if (this.roundIndex >= this.totalRounds || (this.battleMode === 'boss' && this.bossHp <= 0)) {
       this.showSummary();
@@ -693,8 +760,12 @@ class HostGame {
   }
 
   showSummary() {
+    this.clearBotTimers();
     this.phase = 'summary';
     this.sound.playVictory();
+    this.network.send('session_ended', {
+      bossDefeated: this.battleMode === 'boss' && this.bossHp <= 0
+    });
     document.getElementById('view-stage').style.display = 'none';
     document.getElementById('lobby-topbar').style.display = 'flex';
     document.getElementById('view-summary').style.display = 'flex';

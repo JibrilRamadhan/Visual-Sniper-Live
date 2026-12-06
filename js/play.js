@@ -37,6 +37,7 @@ class PlayController {
     this.timeLeft = 18;
     this.currentWord = '';
     this.lastTime = 0;
+    this._roundToken = 0;
 
     this.stageBox = document.getElementById('play-stage-box');
     this.sceneImgEl = document.getElementById('play-scene-img');
@@ -90,13 +91,20 @@ class PlayController {
       const nim = document.getElementById('inp-nim').value.trim();
       if (!room || !name || !nim) return;
 
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
       this.profile.name = name;
       this.profile.nim = nim;
       try {
         localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, nim }));
       } catch (err) {}
 
-      await this.joinRoom(room);
+      try {
+        await this.joinRoom(room);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     document.getElementById('btn-aim-speak').addEventListener('click', () => {
@@ -151,6 +159,7 @@ class PlayController {
   }
 
   async joinRoom(roomCode) {
+    if (this.network) this.network.disconnect();
     this.network = new RoomNetwork(roomCode, 'player', this.profile);
 
     this.network.on('player_assigned', (msg) => {
@@ -159,9 +168,29 @@ class PlayController {
       const pill = document.getElementById('wait-team-pill');
       pill.textContent = `Team ${msg.team.toUpperCase()}`;
       pill.className = `team-pill ${msg.team}`;
+
+      if (msg.phase === 'lobby' && this.phase !== 'join' && this.phase !== 'wait') {
+        this.phase = 'wait';
+        document.getElementById('crit-sheet').classList.remove('open');
+        document.getElementById('lock-banner').className = 'lock-banner';
+        document.getElementById('view-aim').style.display = 'none';
+        document.getElementById('view-wait').style.display = 'flex';
+      }
+    });
+
+    this.network.on('session_ended', () => {
+      this.phase = 'wait';
+      document.getElementById('crit-sheet').classList.remove('open');
+      document.getElementById('lock-banner').className = 'lock-banner';
+      document.getElementById('view-aim').style.display = 'none';
+      document.getElementById('view-wait').style.display = 'flex';
+      const waitMsg = document.querySelector('#view-wait p');
+      if (waitMsg) waitMsg.textContent = 'Session complete! Look at the projector for final results.';
     });
 
     this.network.on('round_start', async (msg) => {
+      if (msg.targetPlayerId && msg.targetPlayerId !== this.profile.playerId) return;
+      const token = ++this._roundToken;
       this.phase = 'aim';
       this.difficultyMode = msg.difficultyMode || 'university';
       this.pendingShot = null;
@@ -172,11 +201,13 @@ class PlayController {
       this.highlightBox = null;
       this.roundDuration = msg.duration || 18;
       this.timeLeft = this.roundDuration;
-      this.roundStartAt = performance.now();
       this.currentWord = msg.word || '';
 
       this.currentTheme = this.themes.find((t) => t.id === msg.themeId) || this.themes[0];
       this.sceneAsset = await loadImageWithFallback(msg.scene || this.currentTheme.scene);
+      if (token !== this._roundToken || this.phase !== 'aim') return;
+
+      this.roundStartAt = performance.now();
       if (this.sceneAsset.loaded) {
         this.sceneImgEl.src = this.sceneAsset.src;
         this.sceneImgEl.style.display = 'block';
