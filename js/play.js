@@ -250,23 +250,44 @@ class PlayController {
       const banner = document.getElementById('lock-banner');
 
       if (mine) {
-        if (mine.tier === 'crit') {
+        if (mine.tier === 'crit' || mine.tier === 'hit' || mine.tier === 'assist') {
           this.sound.playHitBurst();
-          banner.className = 'lock-banner open crit';
-          banner.innerHTML = `<strong>CRITICAL HIT! +${mine.earned} pts</strong> · ${mine.word} (${mine.indonesian})<br><span style="font-weight:500;font-size:12px;">${mine.grammarExplanation || mine.sentence}</span>`;
-        } else if (mine.tier === 'hit') {
-          this.sound.playHitBurst();
-          banner.className = 'lock-banner open hit';
-          banner.innerHTML = `<strong>VISUAL HIT! +${mine.earned} pts</strong> · ${mine.word} (${mine.indonesian})<br><span style="font-weight:500;font-size:12px;">${mine.grammarExplanation || mine.sentence}</span>`;
-        } else if (mine.tier === 'assist') {
-          this.sound.playHitBurst();
-          banner.className = 'lock-banner open assist';
-          banner.innerHTML = `<strong>GRAMMAR ASSIST! +${mine.earned} pts</strong> · ${mine.word} = ${mine.indonesian}<br><span style="font-weight:500;font-size:12px;">${mine.grammarExplanation || mine.sentence}</span>`;
         } else {
           this.sound.playMissBoing();
-          banner.className = 'lock-banner open miss';
-          banner.innerHTML = `<strong>MISSED!</strong> ${mine.word} = ${mine.indonesian}<br><span style="font-weight:500;font-size:12px;">${mine.sentence}</span>`;
         }
+
+        const titleMap = {
+          crit: `CRITICAL HIT! +${mine.earned} pts`,
+          hit: `VISUAL HIT! +${mine.earned} pts`,
+          assist: `GRAMMAR ASSIST! +${mine.earned} pts`,
+          miss: `MISSED! +0 pts`
+        };
+        banner.className = `lock-banner open ${mine.tier}`;
+
+        const visTag = mine.isVisualHit
+          ? `<span style="color:#059669;font-weight:800;">Visual: HIT</span>`
+          : `<span style="color:#E11D48;font-weight:800;">Visual: MISS</span>`;
+
+        let gramTag = '';
+        let gramDetail = '';
+        if (this.difficultyMode === 'university' && mine.correctGrammarOption) {
+          if (mine.isGrammarCorrect) {
+            gramTag = ` · <span style="color:#059669;font-weight:800;">Grammar: CORRECT ("${mine.correctGrammarOption}")</span>`;
+          } else if (mine.selectedGrammarOption) {
+            gramTag = ` · <span style="color:#E11D48;font-weight:800;">Grammar: WRONG</span>`;
+            gramDetail = `<div style="font-size:12px;margin-top:3px;">You picked <strong>"${mine.selectedGrammarOption}"</strong> · Correct: <strong style="color:#059669;">"${mine.correctGrammarOption}"</strong></div>`;
+          } else {
+            gramTag = ` · <span style="color:#D97706;font-weight:800;">Grammar: SKIPPED</span>`;
+            gramDetail = `<div style="font-size:12px;margin-top:3px;">Correct grammar: <strong style="color:#059669;">"${mine.correctGrammarOption}"</strong></div>`;
+          }
+        }
+
+        banner.innerHTML = `
+          <div><strong>${titleMap[mine.tier] || 'RESULT'}</strong> · ${mine.word} (${mine.indonesian})</div>
+          <div style="font-size:12px;margin-top:3px;">${visTag}${gramTag}</div>
+          ${gramDetail}
+          <div style="font-weight:500;font-size:12px;margin-top:3px;opacity:0.9;">${mine.grammarExplanation || mine.sentence}</div>
+        `;
       } else if (msg.hotspot) {
         banner.className = 'lock-banner open miss';
         banner.innerHTML = `<strong>TIME UP!</strong> ${msg.hotspot.word} = ${msg.hotspot.indonesian}`;

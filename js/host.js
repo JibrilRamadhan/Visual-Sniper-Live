@@ -674,6 +674,14 @@ class HostGame {
       resultsForPlayers[shot.playerId] = {
         tier,
         earned,
+        isVisualHit,
+        isGrammarCorrect,
+        selectedGrammarOption: (typeof shot.grammarIndex === 'number' && Array.isArray(hs.grammarOptions))
+          ? hs.grammarOptions[shot.grammarIndex]
+          : null,
+        correctGrammarOption: (typeof hs.grammarAnswerIndex === 'number' && Array.isArray(hs.grammarOptions))
+          ? hs.grammarOptions[hs.grammarAnswerIndex]
+          : null,
         word: hs.word,
         indonesian: hs.indonesian,
         sentence: hs.sentence,
@@ -707,7 +715,13 @@ class HostGame {
     document.getElementById('learn-id').textContent = hs.indonesian;
     document.getElementById('learn-grammar-pill').textContent = hs.grammarTopic || 'Vocabulary';
     document.getElementById('learn-sent').innerHTML = hs.sentence;
-    document.getElementById('learn-grammar-exp').textContent = hs.grammarExplanation || '';
+    const correctOpt = (typeof hs.grammarAnswerIndex === 'number' && Array.isArray(hs.grammarOptions))
+      ? hs.grammarOptions[hs.grammarAnswerIndex]
+      : null;
+    document.getElementById('learn-grammar-exp').textContent =
+      (this.difficultyMode === 'university' && correctOpt)
+        ? `Correct Answer: "${correctOpt}" — ${hs.grammarExplanation || ''}`
+        : (hs.grammarExplanation || '');
     document.getElementById('learn-metrics').textContent =
       this.difficultyMode === 'university'
         ? `Visual Accuracy: ${vAcc}%  |  Grammar Accuracy: ${gAcc}%`
