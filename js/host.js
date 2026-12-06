@@ -6,7 +6,7 @@ import { sizeCanvasToStage, isPointInHotspot, traceHotspotPath, loadImageWithFal
 class HostGame {
   constructor() {
     this.sound = new SoundEngine();
-    this.roomCode = this.generateRoomCode();
+    this.roomCode = this.resolveRoomCode();
     this.network = null;
 
     this.themes = [];
@@ -57,6 +57,23 @@ class HostGame {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
     for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return code;
+  }
+
+  resolveRoomCode() {
+    const params = new URLSearchParams(window.location.search);
+    const urlRoom = params.get('room');
+    let code = urlRoom ? urlRoom.trim().toUpperCase() : '';
+    if (!code) {
+      try { code = sessionStorage.getItem('vsniper_host_room_v1') || ''; } catch (e) {}
+    }
+    if (!code) code = this.generateRoomCode();
+    try {
+      sessionStorage.setItem('vsniper_host_room_v1', code);
+      const u = new URL(window.location.href);
+      u.searchParams.set('room', code);
+      window.history.replaceState({ vsHostGuard: true }, '', u.toString());
+    } catch (e) {}
     return code;
   }
 
@@ -172,6 +189,8 @@ class HostGame {
     });
 
     await this.network.connect();
+    this.network.send('host_ping', {});
+    setTimeout(() => this.network.send('host_ping', {}), 800);
   }
 
   registerPlayer(p) {
@@ -273,6 +292,63 @@ class HostGame {
 
     document.getElementById('btn-export-csv').addEventListener('click', () => this.exportCSV());
     document.getElementById('btn-new-session').addEventListener('click', () => window.location.reload());
+
+    document.getElementById('btn-new-room').addEventListener('click', () => {
+      const fresh = this.generateRoomCode();
+      try {
+        sessionStorage.setItem('vsniper_host_room_v1', fresh);
+        const u = new URL(window.location.href);
+        u.searchParams.set('room', fresh);
+        window.location.href = u.toString();
+      } catch (e) {
+        window.location.reload();
+      }
+    });
+
+    // Back-button & tab-close confirmation guard
+    let allowLeave = false;
+    let pendingNavHref = null;
+    try { window.history.pushState({ vsHostGuard: true }, ''); } catch (e) {}
+
+    window.addEventListener('popstate', () => {
+      if (allowLeave) return;
+      if (this.players.size > 0 || this.phase !== 'lobby') {
+        try { window.history.pushState({ vsHostGuard: true }, ''); } catch (e) {}
+        pendingNavHref = 'index.html';
+        document.getElementById('leave-modal').classList.add('open');
+      } else {
+        allowLeave = true;
+        window.history.back();
+      }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (!allowLeave && (this.phase === 'round' || this.phase === 'reveal')) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    document.querySelectorAll('a[href="index.html"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (this.players.size > 0 || this.phase !== 'lobby') {
+          e.preventDefault();
+          pendingNavHref = 'index.html';
+          document.getElementById('leave-modal').classList.add('open');
+        }
+      });
+    });
+
+    document.getElementById('btn-leave-stay').addEventListener('click', () => {
+      pendingNavHref = null;
+      document.getElementById('leave-modal').classList.remove('open');
+    });
+
+    document.getElementById('btn-leave-confirm').addEventListener('click', () => {
+      allowLeave = true;
+      document.getElementById('leave-modal').classList.remove('open');
+      window.location.href = pendingNavHref || 'index.html';
+    });
 
     document.getElementById('boss-float-badge').addEventListener('click', () => {
       if (this.bossHp <= 0) return;

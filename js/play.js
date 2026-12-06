@@ -12,12 +12,16 @@ class PlayController {
     this.currentTheme = null;
     this.sceneAsset = { img: null, loaded: false, src: null };
 
+    const savedPid = (() => {
+      try { return sessionStorage.getItem('vsniper_student_pid_v1'); } catch (e) { return null; }
+    })();
     this.profile = {
-      playerId: `p_${Math.random().toString(36).slice(2, 10)}`,
+      playerId: savedPid || `p_${Math.random().toString(36).slice(2, 10)}`,
       name: '',
       nim: '',
       team: 'red'
     };
+    try { sessionStorage.setItem('vsniper_student_pid_v1', this.profile.playerId); } catch (e) {}
 
     this.phase = 'join';
     this.difficultyMode = 'university';
@@ -114,6 +118,36 @@ class PlayController {
       const { x, y } = getClientNormCoords(e.clientX, e.clientY, this.stageBox);
       this.handleStep1Tap(x, y);
     });
+
+    // Back-button & tab-close confirmation guard
+    let allowLeave = false;
+    window.addEventListener('popstate', () => {
+      if (allowLeave) return;
+      if (this.phase === 'wait' || this.phase === 'aim' || this.phase === 'reveal') {
+        try { window.history.pushState({ vsPlayGuard: true }, ''); } catch (e) {}
+        document.getElementById('leave-modal').classList.add('open');
+      } else {
+        allowLeave = true;
+        window.history.back();
+      }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (!allowLeave && (this.phase === 'aim' || this.phase === 'reveal')) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    document.getElementById('btn-leave-stay').addEventListener('click', () => {
+      document.getElementById('leave-modal').classList.remove('open');
+    });
+
+    document.getElementById('btn-leave-confirm').addEventListener('click', () => {
+      allowLeave = true;
+      document.getElementById('leave-modal').classList.remove('open');
+      window.location.href = 'index.html';
+    });
   }
 
   async joinRoom(roomCode) {
@@ -209,9 +243,15 @@ class PlayController {
       sizeCanvasToStage(this.canvas, this.stageBox);
     });
 
+    this.network.on('host_ping', () => {
+      this.network.send('join_request', this.profile);
+    });
+
     await this.network.connect();
     this.network.send('join_request', this.profile);
+    setTimeout(() => this.network.send('join_request', this.profile), 800);
 
+    try { window.history.pushState({ vsPlayGuard: true }, ''); } catch (e) {}
     this.phase = 'wait';
     document.getElementById('view-join').style.display = 'none';
     document.getElementById('view-wait').style.display = 'flex';
