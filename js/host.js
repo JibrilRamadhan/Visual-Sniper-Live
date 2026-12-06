@@ -895,8 +895,8 @@ class HostGame {
 
           if (pin.tier === 'crit' || pin.tier === 'hit') {
             const isCrit = pin.tier === 'crit';
-            this.sound.playHitBurst();
-            if (isCrit) this.sound.playRoundStart();
+            if (isCrit) this.sound.playCritFanfare();
+            else this.sound.playHitBurst();
 
             for (let i = 0; i < (isCrit ? 12 : 7); i++) {
               const ang = (Math.PI * 2 * i) / (isCrit ? 12 : 7);
@@ -936,7 +936,7 @@ class HostGame {
               this.renderBattleBar();
             }
           } else {
-            this.sound.playMissBoing();
+            this.sound.playWrongBuzzer();
             pin.bounceVelY = -140;
             pin.tilt = (Math.random() - 0.5) * 1.1;
             for (let i = 0; i < 5; i++) {
@@ -1074,6 +1074,30 @@ class HostGame {
 
       ctx.save();
       ctx.translate(tx, startY);
+      if (pin.landed) {
+        if (pin.tier === 'crit') {
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, -14, 20 + Math.sin(now * 0.012) * 2, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (pin.tier === 'assist') {
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, -14, 18, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (pin.tier === 'miss') {
+          ctx.strokeStyle = '#E11D48';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(-9, -23);
+          ctx.lineTo(9, -5);
+          ctx.moveTo(9, -23);
+          ctx.lineTo(-9, -5);
+          ctx.stroke();
+        }
+      }
       ctx.rotate(pin.tilt);
       const spr = pin.team === 'blue' ? this.sprites.pinBlue : this.sprites.pinRed;
       if (spr && spr.loaded) {

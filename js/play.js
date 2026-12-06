@@ -32,6 +32,7 @@ class PlayController {
     this.pinParticles = [];
     this.pinSprites = {};
     this.highlightBox = null;
+    this.revealFeedback = null;
     this.roundStartAt = 0;
     this.roundDuration = 18;
     this.timeLeft = 18;
@@ -199,6 +200,7 @@ class PlayController {
       this.pinAnim = null;
       this.pinParticles = [];
       this.highlightBox = null;
+      this.revealFeedback = null;
       this.roundDuration = msg.duration || 18;
       this.timeLeft = this.roundDuration;
       this.currentWord = msg.word || '';
@@ -250,17 +252,32 @@ class PlayController {
       const banner = document.getElementById('lock-banner');
 
       if (mine) {
-        if (mine.tier === 'crit' || mine.tier === 'hit' || mine.tier === 'assist') {
+        if (mine.tier === 'crit') {
+          this.sound.playCritFanfare();
+        } else if (mine.tier === 'hit') {
           this.sound.playHitBurst();
+        } else if (mine.tier === 'assist') {
+          this.sound.playJoin();
         } else {
-          this.sound.playMissBoing();
+          this.sound.playWrongBuzzer();
         }
+        this.revealFeedback = {
+          tier: mine.tier,
+          earned: mine.earned,
+          isVisualHit: mine.isVisualHit,
+          isGrammarCorrect: mine.isGrammarCorrect,
+          timer: 1.4
+        };
+
+        const iconOk = '<svg class="svg-icon" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        const iconWarn = '<svg class="svg-icon" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+        const iconErr = '<svg class="svg-icon" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
         const titleMap = {
-          crit: `CRITICAL HIT! +${mine.earned} pts`,
-          hit: `VISUAL HIT! +${mine.earned} pts`,
-          assist: `GRAMMAR ASSIST! +${mine.earned} pts`,
-          miss: `MISSED! +0 pts`
+          crit: `${iconOk}CRITICAL HIT! +${mine.earned} pts`,
+          hit: `${iconWarn}VISUAL HIT! +${mine.earned} pts`,
+          assist: `${iconOk}GRAMMAR ASSIST! +${mine.earned} pts`,
+          miss: `${iconErr}MISSED! +0 pts`
         };
         banner.className = `lock-banner open ${mine.tier}`;
 
@@ -413,6 +430,10 @@ class PlayController {
       if (p.life <= 0) this.pinParticles.splice(i, 1);
     }
 
+    if (this.revealFeedback && this.revealFeedback.timer > 0) {
+      this.revealFeedback.timer = Math.max(0, this.revealFeedback.timer - dt);
+    }
+
     this.draw(now);
     requestAnimationFrame((t) => this.loop(t));
   }
@@ -431,7 +452,8 @@ class PlayController {
     if (this.highlightBox && this.phase === 'reveal') {
       const hs = this.highlightBox;
       ctx.save();
-      ctx.strokeStyle = '#D97706';
+      const visHit = this.revealFeedback?.isVisualHit;
+      ctx.strokeStyle = visHit ? '#059669' : '#D97706';
       ctx.lineWidth = 4;
       if (traceHotspotPath(ctx, hs, w, h)) {
         ctx.stroke();
@@ -452,6 +474,46 @@ class PlayController {
     if (this.reticle) {
       const rx = this.reticle.x * w;
       const ry = this.reticle.y * h;
+
+      if (this.phase === 'reveal' && this.revealFeedback) {
+        const fb = this.revealFeedback;
+        const ringColor = fb.tier === 'crit'
+          ? '#F59E0B'
+          : (fb.tier === 'hit' ? '#4F46E5' : (fb.tier === 'assist' ? '#059669' : '#E11D48'));
+        ctx.save();
+        ctx.strokeStyle = ringColor;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(rx, ry, 22 + Math.sin(now * 0.012) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (fb.tier === 'miss') {
+          ctx.strokeStyle = '#E11D48';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(rx - 10, ry - 10);
+          ctx.lineTo(rx + 10, ry + 10);
+          ctx.moveTo(rx + 10, ry - 10);
+          ctx.lineTo(rx - 10, ry + 10);
+          ctx.stroke();
+        }
+
+        const label = fb.tier === 'crit'
+          ? `CRIT +${fb.earned}`
+          : (fb.tier === 'hit' ? 'GRAMMAR WRONG' : (fb.tier === 'assist' ? 'GRAMMAR OK +50' : 'WRONG'));
+        ctx.font = '700 12px "Space Grotesk", sans-serif';
+        const tw = ctx.measureText(label).width + 16;
+        const ly = Math.max(24, ry - 44);
+        ctx.fillStyle = ringColor;
+        ctx.beginPath();
+        ctx.roundRect(rx - tw / 2, ly - 12, tw, 22, 6);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, rx, ly - 1);
+        ctx.restore();
+      }
 
       if (this.pinAnim && this.pinAnim.ripple > 0) {
         const rr = 14 + (1 - this.pinAnim.ripple) * 34;

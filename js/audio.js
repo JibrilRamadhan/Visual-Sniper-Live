@@ -127,6 +127,18 @@ export class SoundEngine {
     this._tone(1174.66, 0.24, 'sine', 0.14, null, 0.07);
   }
 
+  playCritFanfare() {
+    this._noise(0.06, 5200, 0.08);
+    this._tone(783.99, 0.11, 'triangle', 0.14);
+    this._tone(1046.50, 0.13, 'triangle', 0.15, null, 0.06);
+    this._tone(1567.98, 0.28, 'sine', 0.16, null, 0.12);
+  }
+
+  playWrongBuzzer() {
+    this._tone(210, 0.14, 'sawtooth', 0.10, 165);
+    this._tone(165, 0.22, 'sawtooth', 0.11, 120, 0.12);
+  }
+
   playMissBoing() {
     this._tone(240, 0.22, 'triangle', 0.12, 105);
   }
