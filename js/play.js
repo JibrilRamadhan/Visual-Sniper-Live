@@ -39,6 +39,7 @@ class PlayController {
     this.currentWord = '';
     this.lastTime = 0;
     this._roundToken = 0;
+    this.allowLeave = false;
 
     this.stageBox = document.getElementById('play-stage-box');
     this.sceneImgEl = document.getElementById('play-scene-img');
@@ -129,20 +130,19 @@ class PlayController {
     });
 
     // Back-button & tab-close confirmation guard
-    let allowLeave = false;
     window.addEventListener('popstate', () => {
-      if (allowLeave) return;
+      if (this.allowLeave) return;
       if (this.phase === 'wait' || this.phase === 'aim' || this.phase === 'reveal') {
         try { window.history.pushState({ vsPlayGuard: true }, ''); } catch (e) {}
         document.getElementById('leave-modal').classList.add('open');
       } else {
-        allowLeave = true;
+        this.allowLeave = true;
         window.history.back();
       }
     });
 
     window.addEventListener('beforeunload', (e) => {
-      if (!allowLeave && (this.phase === 'aim' || this.phase === 'reveal')) {
+      if (!this.allowLeave && (this.phase === 'aim' || this.phase === 'reveal')) {
         e.preventDefault();
         e.returnValue = '';
       }
@@ -153,9 +153,21 @@ class PlayController {
     });
 
     document.getElementById('btn-leave-confirm').addEventListener('click', () => {
-      allowLeave = true;
+      this.allowLeave = true;
       document.getElementById('leave-modal').classList.remove('open');
       window.location.href = 'index.html';
+    });
+
+    document.getElementById('btn-wait-home').addEventListener('click', () => {
+      this.allowLeave = true;
+    });
+
+    document.getElementById('btn-wait-rejoin').addEventListener('click', () => {
+      if (this.network) this.network.disconnect();
+      this.phase = 'join';
+      document.getElementById('view-wait').style.display = 'none';
+      document.getElementById('view-aim').style.display = 'none';
+      document.getElementById('view-join').style.display = 'flex';
     });
   }
 
@@ -176,17 +188,34 @@ class PlayController {
         document.getElementById('lock-banner').className = 'lock-banner';
         document.getElementById('view-aim').style.display = 'none';
         document.getElementById('view-wait').style.display = 'flex';
+        document.getElementById('wait-msg').textContent = 'Look at the projector screen. Waiting for lecturer to start...';
+        document.getElementById('wait-actions').style.display = 'none';
       }
     });
 
     this.network.on('session_ended', () => {
-      this.phase = 'wait';
+      this.phase = 'ended';
+      this.allowLeave = true;
       document.getElementById('crit-sheet').classList.remove('open');
       document.getElementById('lock-banner').className = 'lock-banner';
       document.getElementById('view-aim').style.display = 'none';
       document.getElementById('view-wait').style.display = 'flex';
-      const waitMsg = document.querySelector('#view-wait p');
-      if (waitMsg) waitMsg.textContent = 'Session complete! Look at the projector for final results.';
+      document.getElementById('wait-msg').textContent = 'Session complete! Look at the projector for final results.';
+      document.getElementById('wait-actions').style.display = 'flex';
+      document.getElementById('btn-wait-rejoin').style.display = 'none';
+    });
+
+    this.network.on('host_closed', () => {
+      if (this.network) this.network.disconnect();
+      this.phase = 'ended';
+      this.allowLeave = true;
+      document.getElementById('crit-sheet').classList.remove('open');
+      document.getElementById('lock-banner').className = 'lock-banner';
+      document.getElementById('view-aim').style.display = 'none';
+      document.getElementById('view-wait').style.display = 'flex';
+      document.getElementById('wait-msg').textContent = 'Dosen telah keluar dan menutup sesi ini.';
+      document.getElementById('wait-actions').style.display = 'flex';
+      document.getElementById('btn-wait-rejoin').style.display = 'inline-flex';
     });
 
     this.network.on('round_start', async (msg) => {
@@ -322,9 +351,12 @@ class PlayController {
 
     try { window.history.pushState({ vsPlayGuard: true }, ''); } catch (e) {}
     this.phase = 'wait';
+    this.allowLeave = false;
     document.getElementById('view-join').style.display = 'none';
     document.getElementById('view-wait').style.display = 'flex';
     document.getElementById('wait-name').textContent = this.profile.name;
+    document.getElementById('wait-msg').textContent = 'Look at the projector screen. Waiting for lecturer to start...';
+    document.getElementById('wait-actions').style.display = 'none';
   }
 
   handleStep1Tap(x, y) {

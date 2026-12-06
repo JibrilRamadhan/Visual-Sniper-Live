@@ -307,13 +307,14 @@ class HostGame {
     document.getElementById('btn-export-csv').addEventListener('click', () => this.exportCSV());
     document.getElementById('btn-new-session').addEventListener('click', () => window.location.reload());
 
-    document.getElementById('btn-new-room').addEventListener('click', () => {
+    document.getElementById('btn-new-room').addEventListener('click', async () => {
+      try { await this.network?.send('host_closed', {}); } catch (e) {}
       const fresh = this.generateRoomCode();
       try {
         sessionStorage.setItem('vsniper_host_room_v1', fresh);
         const u = new URL(window.location.href);
         u.searchParams.set('room', fresh);
-        window.location.href = u.toString();
+        setTimeout(() => { window.location.href = u.toString(); }, 100);
       } catch (e) {
         window.location.reload();
       }
@@ -343,6 +344,11 @@ class HostGame {
       }
     });
 
+    window.addEventListener('pagehide', () => {
+      if (allowLeave) return;
+      try { this.network?.send('host_closed', {}); } catch (e) {}
+    });
+
     document.querySelectorAll('a[href="index.html"]').forEach((a) => {
       a.addEventListener('click', (e) => {
         if (this.players.size > 0 || this.phase !== 'lobby') {
@@ -358,10 +364,13 @@ class HostGame {
       document.getElementById('leave-modal').classList.remove('open');
     });
 
-    document.getElementById('btn-leave-confirm').addEventListener('click', () => {
+    document.getElementById('btn-leave-confirm').addEventListener('click', async () => {
       allowLeave = true;
       document.getElementById('leave-modal').classList.remove('open');
-      window.location.href = pendingNavHref || 'index.html';
+      try { await this.network?.send('host_closed', {}); } catch (e) {}
+      setTimeout(() => {
+        window.location.href = pendingNavHref || 'index.html';
+      }, 120);
     });
 
     document.getElementById('boss-float-badge').addEventListener('click', () => {

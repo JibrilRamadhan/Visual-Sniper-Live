@@ -39,7 +39,11 @@
     <section class="lobby-wait" id="view-wait" style="display:none;">
       <div class="team-pill" id="wait-team-pill">Co-op Raider</div>
       <h2 style="margin:0;font-size:22px;" id="wait-name">Student</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px;">Look at the projector screen. Waiting for lecturer to start...</p>
+      <p style="margin:0;color:var(--muted);font-size:14px;" id="wait-msg">Look at the projector screen. Waiting for lecturer to start...</p>
+      <div id="wait-actions" style="display:none;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+        <a href="index.html" class="btn btn-indigo" id="btn-wait-home">Back to Home</a>
+        <button type="button" class="btn btn-ghost" id="btn-wait-rejoin" style="display:none;">Join Room Lain</button>
+      </div>
     </section>
 
     <!-- ACTIVE AIMING VIEW -->
