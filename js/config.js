@@ -1,8 +1,8 @@
 export const CONFIG = {
   // Fill these two values from your Supabase Project Settings > API to enable multi-device Wi-Fi play.
   // Leave empty to use local BroadcastChannel + Demo Bots mode automatically.
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://hyrwzrowxqxkwjovohsi.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_GoGbus8PX1SFOuchbgUjNA__aeZY2bk',
 
   DEFAULTS: {
     ROUND_TIMER: 15,
